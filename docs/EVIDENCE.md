@@ -3,6 +3,14 @@
 > **Scope: DSH-ENTRY only.** One row is one package version. Evidence is not a
 > score, not a certification, and not a substitute for a runtime test.
 
+> **Runtime-tested layer (separate dataset, v0.15.0).** HCB also stores
+> isolated install + dump-config + web-boot runs for DSH 0.3.0-rc.2 and
+> 0.3.0-rc.3 under `data/runtime/<host>/`, indexed by
+> `data/runtime/index.json`. These records are keyed by package name@version
+> and are **not** `row.evidence` on the 143-row declared matrix. They do not
+> relabel rc.2 results as rc.3, and they do not re-review the declared rows.
+> See §11.
+
 HCB v0.4 could only say what a package **declared**. A `dsh.standards` entry of
 `not-run` meant "the author did not claim a run"; it did not tell a reader
 whether anybody had looked at the package. HCB v0.5 adds an explicit evidence
@@ -262,5 +270,67 @@ durable evidence.
 | `scripts/migrate-v05.mjs` | one-shot v0.4 -> v0.5 field migration |
 | `scripts/validate.mjs` | matrix, summary, evidence and gate consistency checks |
 | `scripts/audit-entry.test.mjs` | unit tests for mapping and merge invariants |
+| `scripts/import-runtime.mjs` | verify + copy a runtime-matrix run into `data/runtime/<host>/` |
+| `scripts/verify-runtime.mjs` | re-hash the runtime layer and check index/provenance |
+| `scripts/lib/runtime.mjs` | runtime layer verification/index helpers |
 | `schema/hcb.schema.json` | JSON Schema (v0.5) |
 | `docs/EVIDENCE.md` | this document |
+
+## 11. Runtime-tested layer (separate dataset)
+
+The declared matrix's `row.evidence.source = "tested"` is produced by the
+earlier G0–G3 ENTRY checker at host 0.2.2-rc.3. It is not the same record as
+the runtime layer described here, and the two are never merged:
+
+```text
+data/runtime/index.json                 # hosts, summaries, provenance pointers
+data/runtime/<host>/matrix.json         # verbatim runner output for that host
+data/runtime/<host>/plugins.json        # verbatim runner input
+data/runtime/<host>/provenance.json     # source repo/commit/command + SHA-256
+data/runtime/<host>/evidence/           # install logs, dump-config, boot logs, row.json
+```
+
+Each runtime row keeps its own host and package version. The layer records:
+
+- `status`: `pass` (install + dump + boot), `pass-install-dump` (no boot; by
+  design for non-bundle packages), `partial` (install ok, dump or boot not ok),
+  `fail` (install failed);
+- `install`, `dump`, `boot` details and the per-row `evidenceDigest`;
+- evidence file paths (relative to the host directory) and SHA-256 values;
+- bootstrap/runtime environment and source provenance.
+
+**What it means.** A `pass` proves that the exact package version installed on
+the named host, composed into the `web` profile, and mounted its Loader tree up
+to the web startup line. It does not exercise plugin features, credentials,
+SaaS connectors, model calls, UI interactions, platform-specific functionality,
+or non-web templates. A `fail`/`partial` row is evidence about that exact
+run, not a permanent verdict.
+
+**Coverage boundary.** The runtime layer is a separate set of package versions.
+Of the 143 declared rows at `latestHost=0.2.2-rc.3`, only 7 names appear in the
+runtime layer and none at the same name@version. Therefore the declared matrix
+is **not** runtime-tested by these runs. Its `latestHost` stays 0.2.2-rc.3; the
+runtime index's `latestHost` is 0.3.0-rc.3. The index records this overlap
+explicitly under `declaredMatrix.runtimeOverlap`.
+
+**Verify and import.**
+
+```bash
+# verify every host: matrix/summary consistency, evidence hashes, index, provenance
+npm run verify:runtime
+# or: node scripts/verify-runtime.mjs --write   (rebuild index.json, then verify)
+
+# import a completed run directory (rc.2 was imported this way; rc.3 as well)
+node scripts/import-runtime.mjs \
+  --from /path/to/run \
+  --version 0.3.0-rc.2 \
+  --source-commit <sha> \
+  --source-command 'node run.mjs --bootstrap-runtime --checkpoint --install-timeout-ms 120000 --out .' \
+  --source-path .
+```
+
+The import verifies the complete run (same row/summary/evidence invariants as
+the upstream runner), copies files byte-for-byte, writes `provenance.json`, and
+refreshes `index.json`. It refuses a partial run, a version mismatch, or an
+existing host directory unless `--force` is given. Re-importing is explicit,
+not silent.

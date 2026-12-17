@@ -1,0 +1,134 @@
+{
+  "id": "perrylink-auto-review",
+  "role": "core",
+  "class": "perrylink-hcb-roster",
+  "spec": "dsh-auto-review@0.15.6",
+  "name": "dsh-auto-review",
+  "requestedVersion": "0.15.6",
+  "selection": "HCB roster / PerryLink asset (261 stars per 2026-12-14 research); 0.3.0-rc.2 compatibility is directly relevant to HCB; pinned to observed latest.",
+  "note": null,
+  "sourceUrl": "https://www.npmjs.com/package/dsh-auto-review",
+  "buildPolicy": {
+    "allowBuilds": []
+  },
+  "startedAt": "2026-12-15T10:21:01.972Z",
+  "resolved": {
+    "name": "dsh-auto-review",
+    "version": "0.15.6",
+    "description": "Second-model AI auto-review for DeepSeek Harness approval requests: a read-only reviewer subagent or the local non-generative Phocinae-Largha-150M-v1 decision model decides allow/deny on the approval answerer chain, with fail-closed fallback and full session-log audit.",
+    "license": "Apache-2.0",
+    "bundleDeclared": true,
+    "engines": {
+      "node": "^24.22.3 || >=26.13.1",
+      "dsh": ">=0.2.2-0 <0.3.0"
+    },
+    "dshPeers": {
+      "@deepseek-ai/dsh-agent": ">=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0",
+      "@deepseek-ai/dsh-brand": ">=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0",
+      "@deepseek-ai/dsh-client-connection": ">=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0",
+      "@deepseek-ai/dsh-client-locale": ">=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0",
+      "@deepseek-ai/dsh-client-ui-conversation": ">=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0",
+      "@deepseek-ai/dsh-client-ui-slots": ">=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0",
+      "@deepseek-ai/dsh-commands": ">=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0",
+      "@deepseek-ai/dsh-llm": ">=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0",
+      "@deepseek-ai/dsh-session": ">=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0",
+      "@deepseek-ai/dsh-session-projection": ">=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0",
+      "@deepseek-ai/dsh-subagent": ">=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0",
+      "@deepseek-ai/dsh-tools": ">=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0",
+      "@deepseek-ai/dsh-user-approval": ">=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0"
+    },
+    "dependencySpec": "0.15.6",
+    "enabled": true,
+    "profileBundles": [
+      "@deepseek-ai/dsh-base",
+      "@deepseek-ai/dsh-web-app",
+      "dsh-auto-review"
+    ]
+  },
+  "install": {
+    "status": "ok",
+    "exitCode": 0,
+    "signal": null,
+    "timedOut": false,
+    "durationMs": 653,
+    "command": "/tmp/hcb030-GAL39q/runtime/node_modules/.bin/dsh plugin --profile hcb add dsh-auto-review@0.15.6",
+    "allowBuilds": [],
+    "attemptedVersion": null,
+    "blockedBuildScripts": [],
+    "error": null
+  },
+  "dump": {
+    "status": "ok",
+    "exitCode": 0,
+    "signal": null,
+    "timedOut": false,
+    "durationMs": 176,
+    "layerPresent": true,
+    "layerLine": 1420,
+    "layerHeader": "# == dsh-auto-review",
+    "pluginRowMatches": 1,
+    "bundleDeclared": true,
+    "sha256": "a7d1f984bf450402e890be9454b1a6bb55cdb37c719698a2976801dbaa3360e5",
+    "error": null
+  },
+  "boot": {
+    "status": "ok",
+    "phase": "settled",
+    "startupMs": 1934,
+    "durationMs": 3619,
+    "exitCode": 0,
+    "exitSignal": null,
+    "forcedKill": false,
+    "startupUrl": "http://127.0.0.1:45035/?token=[REDACTED]",
+    "sha256": "ff085d0a448dfdd1b68eeafe2003ad0eeadc6a5c90f6d3b0413b8be6dea9914d",
+    "diagnostics": null,
+    "error": null
+  },
+  "status": "pass",
+  "errors": [],
+  "warnings": [
+    "install: [WARN] Issues with peer dependencies found. Run \"pnpm peers check\" to list them."
+  ],
+  "evidence": {
+    "installLog": {
+      "file": "evidence/perrylink-auto-review/install.log",
+      "sha256": "e5e8f011293b50a84ebaa28a69d32370d592343735207fabe325c0a1a380a22f",
+      "bytes": 661
+    },
+    "profilePackageJson": {
+      "file": "evidence/perrylink-auto-review/profile-package.json",
+      "sha256": "f21992542bf05cd4c9054f5d01922acc0b0bb4534fb9b690680ccfaf5d22fe54",
+      "bytes": 269
+    },
+    "profilePnpmWorkspace": {
+      "file": "evidence/perrylink-auto-review/pnpm-workspace.yaml",
+      "sha256": "ae7c5b68e2f157528e62885804e69e88583897b775e03c86fcbe52feaf498aba",
+      "bytes": 61
+    },
+    "pluginPackageJson": {
+      "file": "evidence/perrylink-auto-review/plugin-package.json",
+      "sha256": "3761d8762ff0b09959017f862c1ce109bf6029f9cd32b959086480285ba46575",
+      "bytes": 11377
+    },
+    "dumpConfig": {
+      "file": "evidence/perrylink-auto-review/dump-config.yml",
+      "sha256": "a7d1f984bf450402e890be9454b1a6bb55cdb37c719698a2976801dbaa3360e5",
+      "bytes": 51104
+    },
+    "bootLog": {
+      "file": "evidence/perrylink-auto-review/boot.log",
+      "sha256": "ff085d0a448dfdd1b68eeafe2003ad0eeadc6a5c90f6d3b0413b8be6dea9914d",
+      "bytes": 219
+    }
+  },
+  "setup": {
+    "profileInit": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 155,
+      "error": null
+    }
+  },
+  "finishedAt": "2026-12-15T10:21:07.063Z",
+  "evidenceDigest": "6b2736d281982670ccbc960f058061ddd71c5ff189c7e3aca22357438c8e1ab4"
+}

@@ -7,7 +7,7 @@
 
 # HCB —— DeepSeek Harness 插件的宿主兼容基线
 
-**声明的兼容性 + 声明的采用轨道，外加一层明确的 `declared / checked / tested` 证据。**
+**声明的兼容性 + 声明的采用轨道，外加明确的 `declared / checked / tested` 证据阶梯，以及 DSH 0.3.0-rc.2 / 0.3.0-rc.3 的独立 runtime-tested 层。**
 
 *不是评分，不是认证，也不是运行时保证。独立社区项目 —— 与 DeepSeek 无关。*
 
@@ -24,6 +24,8 @@
 > 独立社区项目。**与 DeepSeek 无关。**
 
 **官方入口：** [GitHub（主仓）](https://github.com/PerryLink/dsh-hcb) · [npm](https://www.npmjs.com/package/dsh-hcb) · [Gitee 镜像](https://gitee.com/perrylink/dsh-hcb) · [GitCode 镜像](https://gitcode.com/PerryLink/dsh-hcb)
+
+**最新声明 host：** 0.2.2-rc.3（143 行声明快照，2026-11-15） · **最新 runtime-tested host：** 0.3.0-rc.3（独立层；见下文）
 
 ```bash
 npx dsh-hcb check dsh-auto-review
@@ -60,7 +62,7 @@ HCB 沿用 [dsh-standards](https://github.com/PerryLink/dsh-standards) 的模型
 
 规则：**跳过不是通过**；`static` 不是 `runtime`；**BOOST 不是闸门**；兼容性是包作者的声明，不是测试结果。见 [docs/TRACKS.md](docs/TRACKS.md)。
 
-## v0.14.0（schema v0.5）里有什么
+## v0.15.0（schema v0.5）里有什么
 
 | 文件 | 含义 |
 |---|---|
@@ -77,6 +79,10 @@ HCB 沿用 [dsh-standards](https://github.com/PerryLink/dsh-standards) 的模型
 | `scripts/audit-entry.mjs` | **v0.5**：打包 + 静态 ENTRY 检查 -> 证据补丁（可选 `--merge`） |
 | `scripts/migrate-v05.mjs` | 一次性的 v0.4 -> v0.5 矩阵迁移 |
 | `scripts/validate.mjs` | 校验矩阵、证据、汇总与闸门 |
+| `data/runtime/index.json` | runtime-tested 层索引：各 host、摘要、来源指针、与声明矩阵的重叠 |
+| `data/runtime/<host>/` | 原样保存的 rc.2 / rc.3 运行输出（`matrix.json`、`plugins.json`、`provenance.json`、`evidence/`） |
+| `scripts/import-runtime.mjs` | 校验并导入已完成的 runtime 运行到 `data/runtime/<host>/` |
+| `scripts/verify-runtime.mjs` | 复算 runtime 层哈希，校验来源与索引 |
 | `docs/EVIDENCE.md` | 证据契约与复跑指南 |
 | `.github/actions/check` | 可直接引用的 CI 检查 |
 | `index.html` | 静态查看器（GitHub Pages） |
@@ -91,7 +97,9 @@ HCB 沿用 [dsh-standards](https://github.com/PerryLink/dsh-standards) 的模型
 
 v0.5 交付的是 `declared` 与 `checked` 机制。`tested` 已定义，但不是由 `audit-entry.mjs` 产出的；那个脚本刻意只做静态检查。字段契约、失败 / blocked 语义以及精确的复跑命令见 [`docs/EVIDENCE.md`](docs/EVIDENCE.md)。
 
-## 当前覆盖（2026-11-15，v0.14.0）
+## 声明覆盖（2026-11-15，v0.14.0 数据）
+
+本节是**声明兼容矩阵**：143 行，`latestHost=0.2.2-rc.3`。这些行**没有**针对 DSH 0.3.0-rc.2 / 0.3.0-rc.3 逐行重审；运行时证据在下方独立的数据层中。
 
 - **143 个插件** = 完整的 112 包 dsh-kit 家族（34 个主线默认 + 53 个主线可选 + 10 个仅目录 + 15 个领域）+ 31 个外部插件
 - **123** 个声明了 `engines.dsh`；**20** 个是 `unknown`
@@ -117,9 +125,29 @@ HCB 以官方 `dsh-kit` 家族 roster（112 个包）为基准来衡量，而不
 | domain | 15 | 15 | 15 | 0 | 0 | 15 |
 | external | 31 | 31 | 31 | 0 | 0 | 11 |
 
-**112 / 112 个家族包（100%）都已覆盖并 `checked`**，**全部 31 个外部插件**同样如此。覆盖是完整的，但**证据深度不是**：只有 21 个插件声明了轨道，14 个有 ENTRY runtime。v0.6.0 为整个 mainline-default 集合加上静态 `checked` 流水线（34/34）；v0.7.0 开始 mainline-opt-in（19/53）；v0.8.0 完成全部 53 个 opt-in 行并加入最初 2 个 catalog-only 行（整体 96 checked）；v0.8.2 刷新三个变更的包版本，`checked` 保持 96，并用 16-ID 的检查器 1.7.0 重审 `dsh-permission-rules`（恢复 `recognized`）。v0.9.0 用 `dsh-standards@1.7.0` 审计完最后 8 个 catalog-only 与全部 15 个 domain 行（新增 23 个；96 -> 119 checked），家族封闭在 112/112 `checked`。**v0.10.0 用 `dsh-standards@1.7.0` 审计最后 24 个 `declared` 外部行（119 -> 143 checked）：23 个 `recognized`、1 个 `failed`（`dsh-session-fork@0.4.0`，已发布 tarball 缺少其声明的 `lib/index.js`）。** v0.10.2 用 `dsh-standards@1.7.0` 重审仍标 `1.6.10` 的 95 行（0 个 ENTRY/gate 变动；143 行现在全部记录 1.7.0），1.7.0 成为默认检查器。**v0.10.3 吸收了四个新版本 —— `dsh-lsp-actions@0.5.21`、`dsh-doublecheck@0.9.32`、`dsh-memento@0.5.31`、`dsh-session-sync@0.3.2` —— 四者都用 `1.7.0` 重审（全部 `recognized`，13/14 项检查，0 阻塞），并记录它们新的 `dsh.standards` 声明（声明轨道 5 -> 9；闸门分布不变）。** **v0.11.1 吸收 12 个新版本 —— `dsh-research-report@0.4.2`、`dsh-local-ai@0.2.27`、`dsh-industry-research@0.3.26`、`dsh-checkpoint-rewind@0.6.35`、`dsh-defend@0.3.28`、`dsh-claude-move@0.4.20`、`dsh-budget@0.4.26`、`dsh-data-quality@0.3.27`、`dsh-mask@0.2.25`、`dsh-fund-research@0.5.4`、`dsh-observe@0.2.28`、`dsh-test-drive@0.3.26` —— 十二者都用 `1.7.0` 重审（全部 `recognized`，13/14 项检查，0 阻塞），记录 52 条新能力与 12 个新的 `dsh.standards` 声明（声明轨道 9 -> 21）。** 剩下的工作是运行时 `tested` 矩阵，而不是更多静态覆盖。
+**112 / 112 个家族包（100%）都已覆盖并 `checked`**，**全部 31 个外部插件**同样如此。覆盖是完整的，但**证据深度不是**：只有 21 个插件声明了轨道，14 个有 ENTRY runtime。v0.6.0 为整个 mainline-default 集合加上静态 `checked` 流水线（34/34）；v0.7.0 开始 mainline-opt-in（19/53）；v0.8.0 完成全部 53 个 opt-in 行并加入最初 2 个 catalog-only 行（整体 96 checked）；v0.8.2 刷新三个变更的包版本，`checked` 保持 96，并用 16-ID 的检查器 1.7.0 重审 `dsh-permission-rules`（恢复 `recognized`）。v0.9.0 用 `dsh-standards@1.7.0` 审计完最后 8 个 catalog-only 与全部 15 个 domain 行（新增 23 个；96 -> 119 checked），家族封闭在 112/112 `checked`。**v0.10.0 用 `dsh-standards@1.7.0` 审计最后 24 个 `declared` 外部行（119 -> 143 checked）：23 个 `recognized`、1 个 `failed`（`dsh-session-fork@0.4.0`，已发布 tarball 缺少其声明的 `lib/index.js`）。** v0.10.2 用 `dsh-standards@1.7.0` 重审仍标 `1.6.10` 的 95 行（0 个 ENTRY/gate 变动；143 行现在全部记录 1.7.0），1.7.0 成为默认检查器。**v0.10.3 吸收了四个新版本 —— `dsh-lsp-actions@0.5.21`、`dsh-doublecheck@0.9.32`、`dsh-memento@0.5.31`、`dsh-session-sync@0.3.2` —— 四者都用 `1.7.0` 重审（全部 `recognized`，13/14 项检查，0 阻塞），并记录它们新的 `dsh.standards` 声明（声明轨道 5 -> 9；闸门分布不变）。** **v0.11.1 吸收 12 个新版本 —— `dsh-research-report@0.4.2`、`dsh-local-ai@0.2.27`、`dsh-industry-research@0.3.26`、`dsh-checkpoint-rewind@0.6.35`、`dsh-defend@0.3.28`、`dsh-claude-move@0.4.20`、`dsh-budget@0.4.26`、`dsh-data-quality@0.3.27`、`dsh-mask@0.2.25`、`dsh-fund-research@0.5.4`、`dsh-observe@0.2.28`、`dsh-test-drive@0.3.26` —— 十二者都用 `1.7.0` 重审（全部 `recognized`，13/14 项检查，0 阻塞），记录 52 条新能力与 12 个新的 `dsh.standards` 声明（声明轨道 9 -> 21）。** 143 个声明行仍缺运行时重审；下方独立的 runtime-tested 层是第一批运行时证据。
 
 运行 `npm run coverage` 可复现；以矩阵推导出的输出为准（已提交的 `data/coverage.json` 是历史快照）。
+
+## 运行时实测层（2026-12-17）
+
+[dsh-hcb-runtime-matrix](https://github.com/PerryLink/dsh-hcb-runtime-matrix) runner 在真实 DSH host 上执行隔离的 install + dump-config + web boot。结果是一套**独立数据集**，按 host 原样复制到 `data/runtime/<host>/`（矩阵、插件清单、来源、证据），由 `data/runtime/index.json` 索引。行保留各自的 host 与包版本；rc.2 证据不会被改标为 rc.3。
+
+| host | 行数（core / control） | pass | pass-install-dump | partial | fail | 证据 | 运行（UTC） |
+|---|---:|---:|---:|---:|---:|---|---|
+| 0.3.0-rc.2 | 83（76 / 7） | 76 | 2 | 0 | 5 | 567 个文件 / 4,849,872 B | 2026-12-15 |
+| 0.3.0-rc.3 | 83（76 / 7） | 75 | 2 | 0 | 6 | 564 个文件 / 4,823,233 B | 2026-12-17 |
+| **合计** | **166（152 / 14）** | **151** | **4** | **0** | **11** | **1,131 个文件 / 9,673,105 B** | |
+
+- **最新 runtime-tested host：0.3.0-rc.3**（`data/runtime/index.json#latestHost`）。声明矩阵的 `latestHost` 仍为 **0.2.2-rc.3**，两层不合并。
+- **rc.3 复跑**：同一 83 行清单；30 个官方 `@deepseek-ai/*` core 行与 tencent-meeting 构建门控制行改钉 `0.3.0-rc.3`（共 31 个 spec）。社区与 PerryLink/HCB 行沿用 2026-12-15 的版本，bare-name 控制行保持裸名。命令与来源见 `data/runtime/0.3.0-rc.3/provenance.json`。运行时间 2026-12-17 04:42:12–04:48:58 UTC（6m34s；bootstrap 32.1s），Node v24.22.3 / npm 11.19.1 / pnpm 12.21.0 / WSL2 Linux x64；host runtime 是临时 Linux-native npm 副本 `@deepseek-ai/dsh@0.3.0-rc.3`。
+- **rc.3 失败 6 行**：`community-remote`（`dsh-remote@1.6.10` 的 `engines.dsh` 不含 rc.3）、`control-remote-unpinned`（裸名解析到 1.6.11 被拒）、`control-tencent-meeting-build-gate`（构建审批门拦 `@tencentcloud/tmeet@1.1.3`）、`official-cua-mcp`（构建审批门拦 3 个包）、`community-agent-compare`（4.0.0 只声明到 rc.2）、`community-ops`（0.5.8 只声明到 rc.2）。**0 次 boot 失败/超时**；按设计有 2 行 `pass-install-dump`（非 bundle 的 `dsh-plugin-catalog` 与 `dsh-hcb`）。
+- **相对 rc.2 的 5 个状态变化**：`community-remote`、`community-agent-compare`、`community-ops` 由 pass 变 fail；`control-union-search-unpinned`（解析到 0.41.81）与 `control-cost-meter-unpinned`（解析到 1.9.117）由 fail 变 pass，属于 release-age 窗口变化，不是插件修复。
+- **rc.3 失败对照**：rc.2 的 5 个 fail 是 `official-cua-mcp` 加 4 个控制行（remote、tencent-meeting、union-search、cost-meter）。
+- **rc.3 默认行为**：DSH 0.3.0-rc.3 起 CUA 默认开启，Chat preset 收紧为 web search/fetch。本轮只做 install + dump-config + web boot：75 个可 boot 行全部通过；`dsh-cua-mcp` 自身仍被安装审批门挡住，因此不对 CUA 功能下结论，Chat 模式也未做交互测试。结果按实测记录，不从默认开关推断插件结论。
+- **覆盖边界（不是 143 行都已验证）**：声明矩阵有 143 行，latestHost=0.2.2-rc.3；运行时层每个 host 覆盖 83 个包版本。只有 7 个名字重叠，**没有相同 `name@version`**（见 `data/runtime/index.json#declaredMatrix.runtimeOverlap`）。143 行没有针对 0.3.0-rc.2 / 0.3.0-rc.3 逐行重审，故不宣称它们都经过运行时验证。声明矩阵中 14 个 `tested` 行是另一套 G0–G3 检查器证据（锚定 0.2.2-rc.3）。
+- **pass 的含义**：证明 install + 包层组合 + 模块解析 + Loader tree 完整挂载到 `dsh web:` 启动行（`web` 模板）。不验证插件功能、凭据、真实 SaaS、模型调用、UI 交互、Windows/CUA/语音/桌面行为，也不验证 headless/acp/sdk 模板。
+- **来源与校验**：每个 host 目录含 `provenance.json`（来源仓库/commit/命令、矩阵与插件哈希、证据数量/字节）；所有证据文件哈希都在 `matrix.json` 中。`npm run verify:runtime` 会复算整个层并校验索引。详见 [`docs/EVIDENCE.md`](docs/EVIDENCE.md) §11。
 
 ## CLI
 
@@ -144,6 +172,7 @@ npm test
 npm install
 npm run collect   # 提高速率上限需要 GITHUB_TOKEN
 npm run validate
+npm run verify:runtime   # 复算并校验 runtime-tested 层
 python3 -m http.server 8080   # 打开 index.html
 ```
 

@@ -1,6 +1,6 @@
 {
   "name": "dsh-hcb",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "type": "module",
   "scripts": {
     "collect": "node scripts/collect.mjs",
@@ -10,6 +10,8 @@
     "badge": "node scripts/badge.mjs",
     "audit:entry": "node scripts/audit-entry.mjs",
     "migrate:v0.5": "node scripts/migrate-v05.mjs",
+    "import:runtime": "node scripts/import-runtime.mjs",
+    "verify:runtime": "node scripts/verify-runtime.mjs",
     "test": "node --test"
   },
   "dependencies": {
@@ -29,12 +31,16 @@
     "scripts/migrate-v05.mjs",
     "scripts/lib/evidence.mjs",
     "scripts/lib/gate.mjs",
+    "scripts/lib/runtime.mjs",
+    "scripts/import-runtime.mjs",
+    "scripts/verify-runtime.mjs",
     "schema/hcb.schema.json",
     "docs/EVIDENCE.md",
     "data/coverage.json",
     "data/tracks.json",
     "data/capabilities.json",
-    "data/roster.json"
+    "data/roster.json",
+    "data/runtime"
   ],
   "engines": {
     "node": ">=20"

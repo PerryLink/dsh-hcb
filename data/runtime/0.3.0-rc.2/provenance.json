@@ -1,0 +1,47 @@
+{
+  "schema": "hcb-runtime-provenance/1",
+  "host": "0.3.0-rc.2",
+  "importedAt": "2026-12-17T04:44:03.202Z",
+  "source": {
+    "repository": "https://github.com/PerryLink/dsh-hcb-runtime-matrix.git",
+    "commit": "54e5c538cce1afd7dfaced538c13e317edd3e2d9",
+    "path": ".",
+    "command": "node run.mjs --bootstrap-runtime --checkpoint --install-timeout-ms 120000 --out .",
+    "host": "0.3.0-rc.2"
+  },
+  "files": {
+    "matrix.json": {
+      "sha256": "4d514ba8905c921a8b8426476c7921f039e40457b1de29085bfed9ed71c29711",
+      "bytes": 431224
+    },
+    "plugins.json": {
+      "sha256": "d39e94becf8caf2047fb366815750a05055ea94f876a660820439e2582d0f75a",
+      "bytes": 61962
+    }
+  },
+  "evidence": {
+    "files": 567,
+    "bytes": 4849872
+  },
+  "rows": 83,
+  "summary": {
+    "total": 83,
+    "core": 76,
+    "control": 7,
+    "installOk": 78,
+    "dumpOk": 78,
+    "bootOk": 76,
+    "bootFailed": 0,
+    "bootSkipped": 7,
+    "passed": 76,
+    "partial": 0,
+    "failed": 5,
+    "corePassed": 73,
+    "coreFailed": 3,
+    "statusCounts": {
+      "pass": 76,
+      "fail": 5,
+      "pass-install-dump": 2
+    }
+  }
+}

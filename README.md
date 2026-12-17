@@ -7,7 +7,7 @@
 
 # HCB — Host Compatibility Baseline for DeepSeek Harness plugins
 
-**Declared compatibility + declared adoption tracks, with an explicit `declared / checked / tested` evidence layer.**
+**Declared compatibility + declared adoption tracks, with an explicit `declared / checked / tested` evidence ladder — plus a separate runtime-tested layer for DSH 0.3.0-rc.2 and 0.3.0-rc.3.**
 
 *Not a score, not a certification, and not a runtime guarantee. Independent community project — not affiliated with DeepSeek.*
 
@@ -24,6 +24,8 @@
 > Independent community project. **Not affiliated with DeepSeek.**
 
 **Official:** [GitHub (canonical)](https://github.com/PerryLink/dsh-hcb) · [npm](https://www.npmjs.com/package/dsh-hcb) · [Gitee mirror](https://gitee.com/perrylink/dsh-hcb) · [GitCode mirror](https://gitcode.com/PerryLink/dsh-hcb)
+
+**Latest declared host:** 0.2.2-rc.3 (143-row declared snapshot, 2026-11-15) · **Latest runtime-tested host:** 0.3.0-rc.3 (separate layer; see below)
 
 ```bash
 npx dsh-hcb check dsh-auto-review
@@ -61,7 +63,7 @@ Rules: **a skip is not a pass**; `static` is not `runtime`; **BOOST is not a gat
 
 *Structure: collect → audit → gate; `data/matrix.json` is the source, `row.evidence.checker` labels every audit, and declared/checked/tested are the three evidence levels — a skip is not a pass and static is not runtime. The token labels inside the diagram are the real file, script and track names, so the same picture serves all five languages.*
 
-## What is in v0.14.0 (schema v0.5)
+## What is in v0.15.0 (schema v0.5)
 
 | File | Meaning |
 |---|---|
@@ -78,6 +80,10 @@ Rules: **a skip is not a pass**; `static` is not `runtime`; **BOOST is not a gat
 | `scripts/audit-entry.mjs` | **v0.5**: pack + static ENTRY check -> evidence patch (optional `--merge`) |
 | `scripts/migrate-v05.mjs` | one-shot v0.4 -> v0.5 matrix migration |
 | `scripts/validate.mjs` | validates the matrix, evidence, summary and gate |
+| `data/runtime/index.json` | runtime-tested layer index: hosts, summaries, provenance pointers, declared-matrix overlap |
+| `data/runtime/<host>/` | verbatim rc.2 / rc.3 run output (`matrix.json`, `plugins.json`, `provenance.json`, `evidence/`) |
+| `scripts/import-runtime.mjs` | verify and import a completed runtime run into `data/runtime/<host>/` |
+| `scripts/verify-runtime.mjs` | re-hash the runtime layer, verify provenance and the index |
 | `docs/EVIDENCE.md` | evidence contract and re-run guide |
 | `.github/actions/check` | drop-in CI check |
 | `index.html` | static viewer (GitHub Pages) |
@@ -95,7 +101,11 @@ not produced by `audit-entry.mjs`; the script is intentionally static-only.
 See [`docs/EVIDENCE.md`](docs/EVIDENCE.md) for the field contract, failure /
 blocked semantics, and the exact re-run commands.
 
-## Current coverage (2026-11-15, v0.14.0)
+## Declared coverage (2026-11-15, v0.14.0 data)
+
+This section is the **declared compatibility matrix**: 143 rows at
+`latestHost=0.2.2-rc.3`. These rows were **not** re-reviewed for DSH 0.3.0-rc.2
+or 0.3.0-rc.3; the runtime evidence is a separate dataset below.
 
 - **143 plugins** = the full 112-package dsh-kit family (34 mainline-default + 53 opt-in + 10 catalog-only + 15 domain) + 31 external
 - **123** declare `engines.dsh`; **20** are `unknown`
@@ -122,9 +132,84 @@ HCB is measured against the canonical `dsh-kit` family roster (112 packages), no
 | domain | 15 | 15 | 15 | 0 | 0 | 15 |
 | external | 31 | 31 | 31 | 0 | 0 | 11 |
 
-**112 / 112 family packages (100%) are covered and `checked`**, and so are **all 31 external plugins**. Coverage is complete, but **evidence depth is not**: only 21 plugins declare tracks, and 14 have ENTRY runtime. v0.6.0 added the static `checked` pipeline for the whole mainline-default set (34/34); v0.7.0 started mainline-opt-in (19/53); v0.8.0 finishes all 53 opt-in rows and adds the first 2 catalog-only rows (96 checked overall); v0.8.2 refreshes three changed package versions, keeps `checked` at 96, and re-audits `dsh-permission-rules` with the 16-ID checker 1.7.0 (restoring `recognized`). v0.9.0 audits the last 8 catalog-only and all 15 domain rows with `dsh-standards@1.7.0` (23 new; 96 -> 119 checked) and closes the family at 112/112 `checked`. **v0.10.0 audits the last 24 external `declared` rows with `dsh-standards@1.7.0` (119 -> 143 checked): 23 `recognized`, 1 `failed` (`dsh-session-fork@0.4.0`, published tarball missing its declared `lib/index.js`).** **v0.10.2 re-audits the 95 rows still labeled `1.6.10` with `dsh-standards@1.7.0` (0 ENTRY/gate moves; all 143 rows now record 1.7.0), and 1.7.0 becomes the default checker.** **v0.10.3 absorbs four new releases — `dsh-lsp-actions@0.5.21`, `dsh-doublecheck@0.9.32`, `dsh-memento@0.5.31`, `dsh-session-sync@0.3.2` — re-audits all four with `1.7.0` (all `recognized`, 13/14 checks, 0 blocking) and records their new `dsh.standards` declarations (declared tracks 5 -> 9; gate split unchanged).** **v0.11.1 absorbs 12 new releases — `dsh-research-report@0.4.2`, `dsh-local-ai@0.2.27`, `dsh-industry-research@0.3.26`, `dsh-checkpoint-rewind@0.6.35`, `dsh-defend@0.3.28`, `dsh-claude-move@0.4.20`, `dsh-budget@0.4.26`, `dsh-data-quality@0.3.27`, `dsh-mask@0.2.25`, `dsh-fund-research@0.5.4`, `dsh-observe@0.2.28`, `dsh-test-drive@0.3.26` — re-audits all 12 with `1.7.0` (all `recognized`, 13/14 checks, 0 blocking), records 52 new capability entries and 12 new `dsh.standards` declarations (declared tracks 9 -> 21).** The remaining work is a runtime `tested` matrix, not more static coverage.
+**112 / 112 family packages (100%) are covered and `checked`**, and so are **all 31 external plugins**. Coverage is complete, but **evidence depth is not**: only 21 plugins declare tracks, and 14 have ENTRY runtime. v0.6.0 added the static `checked` pipeline for the whole mainline-default set (34/34); v0.7.0 started mainline-opt-in (19/53); v0.8.0 finishes all 53 opt-in rows and adds the first 2 catalog-only rows (96 checked overall); v0.8.2 refreshes three changed package versions, keeps `checked` at 96, and re-audits `dsh-permission-rules` with the 16-ID checker 1.7.0 (restoring `recognized`). v0.9.0 audits the last 8 catalog-only and all 15 domain rows with `dsh-standards@1.7.0` (23 new; 96 -> 119 checked) and closes the family at 112/112 `checked`. **v0.10.0 audits the last 24 external `declared` rows with `dsh-standards@1.7.0` (119 -> 143 checked): 23 `recognized`, 1 `failed` (`dsh-session-fork@0.4.0`, published tarball missing its declared `lib/index.js`).** **v0.10.2 re-audits the 95 rows still labeled `1.6.10` with `dsh-standards@1.7.0` (0 ENTRY/gate moves; all 143 rows now record 1.7.0), and 1.7.0 becomes the default checker.** **v0.10.3 absorbs four new releases — `dsh-lsp-actions@0.5.21`, `dsh-doublecheck@0.9.32`, `dsh-memento@0.5.31`, `dsh-session-sync@0.3.2` — re-audits all four with `1.7.0` (all `recognized`, 13/14 checks, 0 blocking) and records their new `dsh.standards` declarations (declared tracks 5 -> 9; gate split unchanged).** **v0.11.1 absorbs 12 new releases — `dsh-research-report@0.4.2`, `dsh-local-ai@0.2.27`, `dsh-industry-research@0.3.26`, `dsh-checkpoint-rewind@0.6.35`, `dsh-defend@0.3.28`, `dsh-claude-move@0.4.20`, `dsh-budget@0.4.26`, `dsh-data-quality@0.3.27`, `dsh-mask@0.2.25`, `dsh-fund-research@0.5.4`, `dsh-observe@0.2.28`, `dsh-test-drive@0.3.26` — re-audits all 12 with `1.7.0` (all `recognized`, 13/14 checks, 0 blocking), records 52 new capability entries and 12 new `dsh.standards` declarations (declared tracks 9 -> 21).** The 143 declared rows still lack runtime re-review; the separate runtime layer below is the first runtime evidence set.
 
 Run `npm run coverage` to reproduce; the matrix-derived output is authoritative (the committed `data/coverage.json` is a historical snapshot).
+
+## Runtime-tested layer (2026-12-17)
+
+The [dsh-hcb-runtime-matrix](https://github.com/PerryLink/dsh-hcb-runtime-matrix)
+runner performed isolated install + dump-config + web-boot runs against real
+DSH hosts. Its results are a **separate dataset** copied into
+`data/runtime/<host>/` (matrix, plugin list, provenance, evidence), indexed by
+`data/runtime/index.json`. Rows keep their host and package version; rc.2
+evidence is never relabeled rc.3.
+
+| Host | Rows (core / control) | pass | pass-install-dump | partial | fail | Evidence | Run (UTC) |
+|---|---:|---:|---:|---:|---:|---|---|
+| 0.3.0-rc.2 | 83 (76 / 7) | 76 | 2 | 0 | 5 | 567 files / 4,849,872 B | 2026-12-15 |
+| 0.3.0-rc.3 | 83 (76 / 7) | 75 | 2 | 0 | 6 | 564 files / 4,823,233 B | 2026-12-17 |
+| **total** | **166 (152 / 14)** | **151** | **4** | **0** | **11** | **1,131 files / 9,673,105 B** | |
+
+- **Latest runtime-tested host: 0.3.0-rc.3** (`data/runtime/index.json#latestHost`).
+  The declared matrix's `latestHost` stays **0.2.2-rc.3**; the two hosts are not
+  merged (see coverage boundary below).
+- **rc.3 re-run:** the same 83-row list, with the 30 official `@deepseek-ai/*`
+  rows and the tencent-meeting build-gate control re-pinned to `0.3.0-rc.3`
+  (31 spec pins in total). Community and PerryLink/HCB versions were held at
+  their 2026-12-15 pins for comparison; bare-name controls stayed bare. Command
+  (from `data/runtime/0.3.0-rc.3/provenance.json`):
+
+  ```bash
+  node run.mjs --bootstrap-runtime --dsh-version 0.3.0-rc.3 \
+    --plugins runs/0.3.0-rc.3/plugins.json --out runs/0.3.0-rc.3 \
+    --checkpoint --install-timeout-ms 120000
+  ```
+
+  Run window 2026-12-17 04:42:12–04:48:58 UTC (6m34s; bootstrap 32.1s), Node
+  v24.22.3 / npm 11.19.1 / pnpm 12.21.0 / WSL2 Linux x64, registry npmmirror.
+  The host runtime was a temporary Linux-native npm copy of
+  `@deepseek-ai/dsh@0.3.0-rc.3`, not the Windows global install and not
+  `~/.dsh`.
+- **rc.3 failures (6):** `community-remote` (`dsh-remote@1.6.10`, its
+  `engines.dsh` excludes rc.3), `control-remote-unpinned` (bare name resolved
+  to 1.6.11 and was rejected), `control-tencent-meeting-build-gate` (pnpm
+  build-approval gate still blocks `@tencentcloud/tmeet@1.1.3`),
+  `official-cua-mcp` (same gate blocks 3 packages), `community-agent-compare`
+  (4.0.0 declares only up to rc.2) and `community-ops` (0.5.8 declares only up
+  to rc.2). There were **0 boot failures/timeouts**; 2 rows are
+  `pass-install-dump` by design (non-bundle `dsh-plugin-catalog` and `dsh-hcb`).
+- **Status changes vs rc.2 (5):** `community-remote` pass -> fail,
+  `community-agent-compare` pass -> fail, `community-ops` pass -> fail;
+  `control-union-search-unpinned` fail -> pass (resolved 0.41.81) and
+  `control-cost-meter-unpinned` fail -> pass (resolved 1.9.117); both are
+  release-age control flips, not plugin fixes.
+- **rc.2 failures (5):** `official-cua-mcp` plus 4 controls
+  (`control-remote-unpinned`, `control-tencent-meeting-build-gate`,
+  `control-union-search-unpinned`, `control-cost-meter-unpinned`).
+- **rc.3 defaults:** starting with 0.3.0-rc.3, computer use is on by default and
+  the Chat preset is restricted to web search/fetch in DSH. This run only does
+  install + dump-config + web boot: all 75 bootable rows passed; `dsh-cua-mcp`
+  itself remains blocked at install, so no CUA-feature conclusion is drawn, and
+  Chat mode was not exercised interactively. Results are recorded as observed,
+  not inferred from the defaults.
+- **Coverage boundary (not 143 tested):** the declared matrix has 143 rows at
+  0.2.2-rc.3; the runtime layer covers 83 package versions per host. Only 7
+  names overlap and **none at the same name@version**
+  (`data/runtime/index.json#declaredMatrix.runtimeOverlap`). The 143 declared
+  rows were **not** re-reviewed for 0.3.0-rc.2/rc.3, so no claim is made that
+  they are runtime-tested. The declared matrix's 14 `tested` rows are a separate
+  G0–G3 ENTRY-checker layer anchored at 0.2.2-rc.3.
+- **What a pass proves:** install + package layer composition + module
+  resolution + full Loader-tree mount up to the `dsh web:` startup line on the
+  `web` template. It does not test plugin features, credentials, real SaaS
+  connectors, model calls, UI interaction, Windows/CUA/voice/desktop behavior,
+  or headless/acp/sdk templates.
+- **Provenance and verification:** each host directory carries `provenance.json`
+  (source repo/commit/command, matrix/plugin hashes, evidence count/bytes);
+  every evidence file is hashed from `matrix.json`. Run `npm run verify:runtime`
+  to re-hash the whole layer and validate the index against the declared matrix.
+  See [`docs/EVIDENCE.md`](docs/EVIDENCE.md) §11.
 
 ## CLI
 
@@ -149,6 +234,7 @@ npm test
 npm install
 npm run collect   # needs GITHUB_TOKEN for higher rate limits
 npm run validate
+npm run verify:runtime   # re-hash and verify the runtime-tested layer
 python3 -m http.server 8080   # open index.html
 ```
 
@@ -174,7 +260,7 @@ It prints compatibility + tracks + gate; fails only on `declared-incompatible` b
 ## What this is not
 
 - Not a security audit. Declared capabilities ≠ actual behavior.
-- Not a runtime test. `checked` is a static tarball check; only `tested` means a host booted it.
+- Not feature testing. `checked` is a static tarball check. The separate runtime layer records install + dump-config + web boot on Linux/WSL for the named host; it does not exercise plugin features, credentials, SaaS connectors, model behaviour, or non-web templates.
 - Not a ranking. No total score; ENTRY/FLOW/BOOST are separate.
 - Not a certification. `production-candidate` only means HCB found no blocker in the checks it knows.
 - Not official. Do not use the DeepSeek name/logo to imply endorsement.
@@ -192,6 +278,7 @@ It prints compatibility + tracks + gate; fails only on `declared-incompatible` b
 - **v0.10.2** unify the checker: re-audit the 95 rows still on `dsh-standards@1.6.10` with `1.7.0` (143/143 now 1.7.0; ENTRY stays 141 `recognized` + 2 `failed`), make 1.7.0 the default, and label historical rows by `row.evidence.checker`.
 - **v0.10.3** absorb `dsh-lsp-actions@0.5.21`, `dsh-doublecheck@0.9.32`, `dsh-memento@0.5.31` and `dsh-session-sync@0.3.2`: four `1.7.0` re-audits, all `recognized` (13/14, 0 blocking); declared tracks 5 -> 9; ENTRY/gate unchanged (141 `recognized` + 2 `failed`; 2 blocked / 21 review / 120 pilot).
 - **v0.11.1** absorb 12 new releases (`dsh-research-report@0.4.2` through `dsh-test-drive@0.3.26`): 12 `1.7.0` re-audits, all `recognized` (13/14, 0 blocking), 52 capability entries, declared tracks 9 -> 21; nine high-capability rows move `pilot` -> `review`, so gate is 2 blocked / 30 review / 110 pilot / 1 production-candidate. `dsh-mcp-panel` (0.6.32 not published) and `dsh-click` (0.3.29; 0.3.30 was staged at scope time) stay at their old versions.
+- **v0.15.0** add the separate runtime-tested layer: import the rc.2 83-row run, re-run the same list on rc.3, add provenance/evidence verification, and keep the declared 143-row matrix unchanged at its 0.2.2-rc.3 snapshot.
 - **v1.0** stable schema + CI action + weekly refresh + DOI.
 
 ## License

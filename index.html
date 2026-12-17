@@ -9,16 +9,29 @@ code{background:#f3f3f3;padding:1px 4px}
 .m{font-size:26px;font-weight:700}
 .ok{color:#0a7a2f}.no{color:#b00020}.warn{color:#9a6700}.unk{color:#777}.gate{font-weight:600}
 .badge{display:inline-block;border-radius:999px;padding:1px 8px;font-size:12px;border:1px solid #ddd}
+h2{margin-top:32px}
+details{margin:8px 0}
+summary{cursor:pointer}
+.note{color:#555}
 </style></head>
 <body>
 <h1>HCB — Host Compatibility Baseline</h1>
-<p>Rows are <b>declared</b> unless the evidence column says <code>checked</code> or <code>tested</code>. Three tracks are independent; <b>no total score</b>; BOOST is not a gate. Not affiliated with DeepSeek.</p>
+<p>Two separate layers: (1) a <b>declared</b> compatibility matrix and (2) a <b>runtime-tested</b> evidence layer. Rows in the declared matrix are <b>declared</b> unless the evidence column says <code>checked</code> or <code>tested</code>. The runtime layer records isolated install + dump-config + web-boot runs and is kept by name@version. Three tracks are independent; <b>no total score</b>; BOOST is not a gate. Not affiliated with DeepSeek.</p>
+
+<h2>Declared compatibility matrix</h2>
+<p class="note" id="declared-note">Loading…</p>
 <div class="cards" id="cards"></div>
 <p>Filter gate: <select id="filter"><option value="">all</option><option>review</option><option>pilot</option><option>blocked</option><option>production-candidate</option></select></p>
 <table><thead><tr><th>plugin</th><th>version</th><th>DSH range</th><th>compat</th><th>ENTRY</th><th>evidence</th><th>FLOW</th><th>BOOST</th><th>risk</th><th>gate</th></tr></thead><tbody id="rows"></tbody></table>
+
+<h2>Runtime-tested layer</h2>
+<p class="note" id="runtime-note">Loading data/runtime/index.json…</p>
+<div class="cards" id="runtime-cards"></div>
+<div id="runtime"></div>
+
 <script>
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const cls=s=>/compatible|runtime|measured|low|pilot|production|checked|tested/.test(s)?'ok':/incompatible|failed|blocked|high/.test(s)?'no':/review|medium|not-run|not-measured|stale/.test(s)?'warn':'unk';
+const cls=s=>/compatible|runtime|measured|low|pilot|production|checked|tested|^pass$/.test(s)?'ok':/incompatible|failed|blocked|high|^fail$/.test(s)?'no':/review|medium|not-run|not-measured|stale|install-dump|partial/.test(s)?'warn':'unk';
 let data=null;
 function render(){
   const f=document.getElementById('filter').value;
@@ -35,10 +48,40 @@ function render(){
       +'<td class="'+cls(r.gate.decision)+' gate">'+esc(r.gate.decision)+'</td></tr>';
   }).join('');
 }
-fetch('data/matrix.json').then(r=>r.json()).then(d=>{
+function renderDeclared(d){
   data=d; const s=d.summary;
-  const cards=[['plugins',s.plugins],['compat declared',s.compat.compatible],['tracks declared',s.standardsDeclared],['checked',s.evidence?.checked??0],['review',s.gate.review],['pilot',s.gate.pilot],['production-candidate',s.gate['production-candidate']]];
+  const cards=[['plugins',s.plugins],['compat declared',s.compat.compatible],['tracks declared',s.standardsDeclared],['checked',s.evidence?.checked??0],['tested',s.evidence?.tested??0],['review',s.gate.review],['pilot',s.gate.pilot],['production-candidate',s.gate['production-candidate']]];
   document.getElementById('cards').innerHTML=cards.map(([k,v])=>'<div class="card"><div class="m">'+v+'</div><div>'+k+'</div></div>').join('');
+  document.getElementById('declared-note').textContent=`Declared layer: ${d.rows.length} rows, latestHost=${d.latestHost}${d.evidenceUpdatedAt?`, evidenceUpdatedAt=${d.evidenceUpdatedAt}`:''}. This is a declaration/check snapshot, not a runtime-tested matrix for 0.3.0-rc.*.`;
   document.getElementById('filter').onchange=render; render();
-}).catch(e=>document.body.insertAdjacentHTML('beforeend','<p>Failed to load data: '+e+'</p>'));
+}
+function renderRuntime(rt){
+  if(!rt){ document.getElementById('runtime-note').textContent='No runtime layer found (data/runtime/index.json missing).'; return; }
+  const s=rt.summary;
+  document.getElementById('runtime-note').textContent=`Runtime layer: ${s.hosts} host(s), ${s.rows} row(s), latestHost=${rt.latestHost}. Rows are kept by name@version; rc.2 evidence is never relabeled rc.3. Declared matrix: ${rt.declaredMatrix?.rows??'?'} rows at ${rt.declaredMatrix?.latestHost??'?'} (not re-reviewed for these hosts).`;
+  const cards=[['runtime hosts',s.hosts],['runtime rows',s.rows],['pass',s.statusCounts?.pass??0],['pass-install-dump',s.statusCounts?.['pass-install-dump']??0],['fail',s.statusCounts?.fail??0],['evidence files',s.evidence.files]];
+  document.getElementById('runtime-cards').innerHTML=cards.map(([k,v])=>'<div class="card"><div class="m">'+v+'</div><div>'+k+'</div></div>').join('');
+  const hostOrder=Object.keys(rt.hosts);
+  let html='<table><thead><tr><th>host</th><th>rows</th><th>core</th><th>control</th><th>pass</th><th>pass-install-dump</th><th>partial</th><th>fail</th><th>evidence</th><th>run</th></tr></thead><tbody>';
+  for(const host of hostOrder){
+    const r=rt.hosts[host]; const st=r.summary.statusCounts||{};
+    html+='<tr><td><code>'+esc(host)+'</code></td><td>'+r.summary.total+'</td><td>'+r.summary.core+'</td><td>'+r.summary.control+'</td>'
+      +'<td class="ok">'+(st.pass||0)+'</td><td class="warn">'+(st['pass-install-dump']||0)+'</td><td class="warn">'+(st.partial||0)+'</td><td class="no">'+(st.fail||0)+'</td>'
+      +'<td>'+r.evidence.files+' files / '+r.evidence.bytes+' bytes</td><td>'+esc(r.generatedAt||'')+'</td></tr>';
+  }
+  html+='</tbody></table>';
+  for(const host of hostOrder){
+    const r=rt.hosts[host];
+    html+='<details><summary><code>'+esc(host)+'</code> — '+r.rows.length+' runtime rows</summary><table><thead><tr><th>id</th><th>plugin@version</th><th>role</th><th>class</th><th>status</th></tr></thead><tbody>';
+    for(const row of r.rows){
+      html+='<tr><td><code>'+esc(row.id)+'</code></td><td><code>'+esc(row.identity||row.name)+'</code></td><td>'+esc(row.role)+'</td><td>'+esc(row.class)+'</td><td class="'+cls(row.status)+'">'+esc(row.status)+'</td></tr>';
+    }
+    html+='</tbody></table></details>';
+  }
+  document.getElementById('runtime').innerHTML=html;
+}
+const declaredP=fetch('data/matrix.json').then(r=>r.json());
+const runtimeP=fetch('data/runtime/index.json').then(r=>r.ok?r.json():null).catch(()=>null);
+Promise.all([declaredP,runtimeP]).then(([d,rt])=>renderDeclared(d)).catch(e=>document.body.insertAdjacentHTML('beforeend','<p>Failed to load declared data: '+e+'</p>'));
+Promise.all([declaredP,runtimeP]).then(([,rt])=>renderRuntime(rt)).catch(e=>{document.getElementById('runtime-note').textContent='Failed to load runtime data: '+e;});
 </script></body></html>

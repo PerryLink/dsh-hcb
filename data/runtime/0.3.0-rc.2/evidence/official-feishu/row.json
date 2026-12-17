@@ -1,0 +1,126 @@
+{
+  "id": "official-feishu",
+  "role": "core",
+  "class": "official-connector",
+  "spec": "@deepseek-ai/dsh-feishu@0.3.0-rc.2",
+  "name": "@deepseek-ai/dsh-feishu",
+  "requestedVersion": "0.3.0-rc.2",
+  "selection": "Official Feishu/Lark connector; pinned to 0.3.0-rc.2 because npm latest is 0.2.3-alpha.1. Installation needs pnpm build-script approval for @larksuite/cli (explicit --allow-build recorded in run).",
+  "note": null,
+  "sourceUrl": "https://www.npmjs.com/package/@deepseek-ai/dsh-feishu",
+  "buildPolicy": {
+    "allowBuilds": [
+      "@larksuite/cli"
+    ]
+  },
+  "startedAt": "2026-12-15T10:19:29.797Z",
+  "resolved": {
+    "name": "@deepseek-ai/dsh-feishu",
+    "version": "0.3.0-rc.2",
+    "description": "Feishu plugin: the official lark-cli with its embedded skills, and account connection from the Plugins page",
+    "license": "MIT",
+    "bundleDeclared": true,
+    "engines": {},
+    "dshPeers": {
+      "@deepseek-ai/dsh-cli-account": "0.3.0-rc.2",
+      "@deepseek-ai/dsh-skill": "0.3.0-rc.2",
+      "@deepseek-ai/dsh-subprocess": "0.3.0-rc.2"
+    },
+    "dependencySpec": "0.3.0-rc.2",
+    "enabled": true,
+    "profileBundles": [
+      "@deepseek-ai/dsh-base",
+      "@deepseek-ai/dsh-web-app",
+      "@deepseek-ai/dsh-feishu"
+    ]
+  },
+  "install": {
+    "status": "ok",
+    "exitCode": 0,
+    "signal": null,
+    "timedOut": false,
+    "durationMs": 647,
+    "command": "/tmp/hcb030-GAL39q/runtime/node_modules/.bin/dsh plugin --profile hcb add @deepseek-ai/dsh-feishu@0.3.0-rc.2 --allow-build=@larksuite/cli",
+    "allowBuilds": [
+      "@larksuite/cli"
+    ],
+    "attemptedVersion": null,
+    "blockedBuildScripts": [],
+    "error": null
+  },
+  "dump": {
+    "status": "ok",
+    "exitCode": 0,
+    "signal": null,
+    "timedOut": false,
+    "durationMs": 158,
+    "layerPresent": true,
+    "layerLine": 1420,
+    "layerHeader": "# == @deepseek-ai/dsh-feishu",
+    "pluginRowMatches": 1,
+    "bundleDeclared": true,
+    "sha256": "945ccf3617902dea001d7653d01d520e3b15bc4e4865344a7875f9146d3c07d9",
+    "error": null
+  },
+  "boot": {
+    "status": "ok",
+    "phase": "settled",
+    "startupMs": 2116,
+    "durationMs": 3863,
+    "exitCode": 0,
+    "exitSignal": null,
+    "forcedKill": false,
+    "startupUrl": "http://127.0.0.1:45493/?token=[REDACTED]",
+    "sha256": "86e1f5670eebe706ed09e520a9ce4167250cd6af119326637ff555c662b803d8",
+    "diagnostics": null,
+    "error": null
+  },
+  "status": "pass",
+  "errors": [],
+  "warnings": [
+    "install: Agent skills awaiting approval: @deepseek-ai/dsh-feishu.",
+    "install: [WARN] Issues with peer dependencies found. Run \"pnpm peers check\" to list them."
+  ],
+  "evidence": {
+    "installLog": {
+      "file": "evidence/official-feishu/install.log",
+      "sha256": "451d2ac1e52053febf51f554c5a895f7ee7913b79c5c20150d71eeeb8a0e76b5",
+      "bytes": 822
+    },
+    "profilePackageJson": {
+      "file": "evidence/official-feishu/profile-package.json",
+      "sha256": "1e8bbe212f8b30ca969ef5b71cf62897555994214e061bc4c8fd23ab22904ab4",
+      "bytes": 289
+    },
+    "profilePnpmWorkspace": {
+      "file": "evidence/official-feishu/pnpm-workspace.yaml",
+      "sha256": "ae9acc6e34e3fa7599fbdb23e66b575bc6c2475d1447443015162cfebf1ce1a4",
+      "bytes": 99
+    },
+    "pluginPackageJson": {
+      "file": "evidence/official-feishu/plugin-package.json",
+      "sha256": "72f8ce72d7b01194267c2ee5149fa1eeff38760f92776f5009ff80963b951f15",
+      "bytes": 1970
+    },
+    "dumpConfig": {
+      "file": "evidence/official-feishu/dump-config.yml",
+      "sha256": "945ccf3617902dea001d7653d01d520e3b15bc4e4865344a7875f9146d3c07d9",
+      "bytes": 50998
+    },
+    "bootLog": {
+      "file": "evidence/official-feishu/boot.log",
+      "sha256": "86e1f5670eebe706ed09e520a9ce4167250cd6af119326637ff555c662b803d8",
+      "bytes": 219
+    }
+  },
+  "setup": {
+    "profileInit": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 156,
+      "error": null
+    }
+  },
+  "finishedAt": "2026-12-15T10:19:34.666Z",
+  "evidenceDigest": "7cf25f05f02079f338ec9f5c42dff8bf44e8ab0e47dc62a184551916e698ba49"
+}

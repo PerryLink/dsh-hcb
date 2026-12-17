@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.15.0 — 2026-12-17
+
+- **Add a separate runtime-tested layer** under `data/runtime/`:
+  `data/runtime/index.json` (host summaries, name@version rows, provenance
+  pointers, declared-matrix overlap), `scripts/import-runtime.mjs`,
+  `scripts/verify-runtime.mjs`, `scripts/lib/runtime.mjs` and runtime tests.
+- **Imported the 0.3.0-rc.2 run verbatim**: 83 rows (76 core / 7 control; 76
+  pass, 2 pass-install-dump, 5 fail), 567 evidence files / 4,849,872 bytes.
+- **Re-ran the same 83-row list on 0.3.0-rc.3**: 83 rows (76 / 7; 75 pass, 2
+  pass-install-dump, 6 fail), 564 evidence files / 4,823,233 bytes; 31 official
+  specs re-pinned to 0.3.0-rc.3; 0 boot failures/timeouts. The rc.2 matrix is
+  not relabeled rc.3.
+- **Declared matrix unchanged** at latestHost 0.2.2-rc.3 (143 rows; 0 declared /
+  129 checked / 14 tested). Only 7 names overlap the runtime rows and none at
+  the same name@version; the 143 declared rows were not re-reviewed for
+  0.3.0-rc.2/rc.3 and are not claimed as runtime-tested.
+- **Display and docs**: `index.html` now renders both layers; READMEs and
+  `docs/EVIDENCE.md` §11 document the layer, its coverage boundary and how to
+  verify/import.
+
 ## 0.14.0 — 2026-11-15
 
 - **`dsh-auto-review@0.15.3`** now declares `sessions:write`; G0–G3 passed,
