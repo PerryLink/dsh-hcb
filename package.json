@@ -1,6 +1,6 @@
 {
   "name": "dsh-hcb",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "type": "module",
   "scripts": {
     "collect": "node scripts/collect.mjs",
@@ -12,7 +12,8 @@
     "migrate:v0.5": "node scripts/migrate-v05.mjs",
     "import:runtime": "node scripts/import-runtime.mjs",
     "verify:runtime": "node scripts/verify-runtime.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "readiness": "node scripts/readiness.mjs"
   },
   "dependencies": {
     "semver": "^7.7.0"
@@ -40,7 +41,10 @@
     "data/tracks.json",
     "data/capabilities.json",
     "data/roster.json",
-    "data/runtime"
+    "data/runtime",
+    "scripts/readiness.mjs",
+    "scripts/lib/readiness.mjs",
+    "docs/UPGRADE-READINESS.md"
   ],
   "engines": {
     "node": ">=20"

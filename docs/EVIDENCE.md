@@ -273,6 +273,10 @@ durable evidence.
 | `scripts/import-runtime.mjs` | verify + copy a runtime-matrix run into `data/runtime/<host>/` |
 | `scripts/verify-runtime.mjs` | re-hash the runtime layer and check index/provenance |
 | `scripts/lib/runtime.mjs` | runtime layer verification/index helpers |
+| `scripts/readiness.mjs` | offline profile upgrade-readiness CLI (`hcb-upgrade-readiness/1`) |
+| `scripts/lib/readiness.mjs` | readiness manifest parser, evaluator and formatters |
+| `docs/UPGRADE-READINESS.md` | readiness contract, precedence and scope limits |
+| `scripts/readiness.test.mjs` | readiness unit/CLI tests |
 | `schema/hcb.schema.json` | JSON Schema (v0.5) |
 | `docs/EVIDENCE.md` | this document |
 
@@ -334,3 +338,17 @@ the upstream runner), copies files byte-for-byte, writes `provenance.json`, and
 refreshes `index.json`. It refuses a partial run, a version mismatch, or an
 existing host directory unless `--force` is given. Re-importing is explicit,
 not silent.
+
+## 12. Upgrade readiness (profile / plugin list)
+
+`hcb readiness <manifest> --target-host <host>` writes
+`hcb-upgrade-readiness/1` from the two separate HCB datasets (declared matrix +
+runtime layer) and, optionally, a PEX feed. It is offline, deterministic and
+never installs or executes a plugin. Statuses are `ready` / `risk` / `unknown`;
+`ready` from a declared row is still declaration-only and `unknown` is missing
+evidence, not a failure. Every evidence object carries a repo-relative path, a
+`--source-ref` URL and a SHA-256. The declared matrix and the runtime layer are
+not merged; Windows/macOS runtime evidence is absent and external issues (for
+example upstream discussion #15866) are not encoded as rows. No external
+profile validation is claimed. See [`UPGRADE-READINESS.md`](UPGRADE-READINESS.md)
+for the full contract, precedence and limitations.

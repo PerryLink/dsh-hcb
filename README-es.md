@@ -62,7 +62,7 @@ HCB sigue el modelo de [dsh-standards](https://github.com/PerryLink/dsh-standard
 
 Reglas: **un skip no es un pass**; `static` no es `runtime`; **BOOST no es una compuerta**; la compatibilidad es una afirmación del autor del paquete, no un resultado de test. Ver [docs/TRACKS.md](docs/TRACKS.md).
 
-## Qué hay en v0.15.0 (schema v0.5)
+## Qué hay en v0.16.0 (schema v0.5)
 
 | Archivo | Significado |
 |---|---|
@@ -149,6 +149,21 @@ El runner [dsh-hcb-runtime-matrix](https://github.com/PerryLink/dsh-hcb-runtime-
 - **Qué prueba un pass:** install + composición de capas + resolución de módulos + montaje completo del Loader tree hasta la línea `dsh web:` (plantilla `web`). No prueba funciones, credenciales, SaaS reales, llamadas a modelos, interacción de UI, Windows/CUA/voz/escritorio ni plantillas headless/acp/sdk.
 - **Provenance y verificación:** cada carpeta de host incluye `provenance.json` y hashes por archivo; `npm run verify:runtime` recalcula toda la capa y valida el índice. Detalles en [`docs/EVIDENCE.md`](docs/EVIDENCE.md) §11.
 
+## Preparación para la actualización (profile / lista de plugins)
+
+`hcb readiness` responde, solo con datos del repositorio, si cada plugin exacto (`name@version`) está `ready`, `risk` o `unknown` para un host DSH objetivo.
+
+```bash
+node scripts/hcb-cli.mjs readiness plugins.json --target-host 0.3.0-rc.3 --format json
+node scripts/hcb-cli.mjs readiness plugins.json --target-host 0.3.0-rc.3 --format markdown
+```
+
+- **ready** — evidencia HCB positiva para la versión exacta en el host objetivo (runtime pass/pass-install-dump, o fila declared-compatible revisada) y ninguna señal negativa.
+- **risk** — señal negativa: runtime fail/partial, fila declared-incompatible revisada, rango `engines.dsh` declarado que excluye el host objetivo, o registro PEX `deprecated`/`yanked`.
+- **unknown** — no hay evidencia exacta para el host objetivo (no es un veredicto de fallo).
+
+La lista acepta texto `name@version`, array JSON, `{"plugins":[...]}` o `{"dependencies":{"name":"version"}}`. Informe determinista, sin red ni modelo; `--pex` asocia opcionalmente registros PEX. La evidencia runtime es WSL2/Linux x64, plantilla `web`, install + dump-config + web boot; faltan Windows y macOS. La matriz declarada (143 filas, `latestHost=0.2.2-rc.3`) no se revisó para 0.3.0-rc.2/rc.3. Los problemas live externos (por ejemplo la discusión upstream [deepseek-ai/deepseek-harness#15866](https://github.com/deepseek-ai/deepseek-harness/discussions/15866)) son hechos externos, no filas HCB. No se ha validado ningún profile externo (ni "10 external profiles"). **No es una certificación de seguridad ni una conclusión oficial de DeepSeek.** Contrato completo: [`docs/UPGRADE-READINESS.md`](docs/UPGRADE-READINESS.md).
+
 ## CLI
 
 ![dsh-hcb: una ejecución real del CLI incluido en el repo — la fila dsh-auto-review resuelve a declared-compatible, ENTRY=runtime FLOW=manual, evidencia tested y gate production-candidate; después coverage imprime la matriz de 143 filas agrupada por grupo del roster](docs/assets/dsh-hcb-demo.gif)
@@ -158,6 +173,7 @@ El runner [dsh-hcb-runtime-matrix](https://github.com/PerryLink/dsh-hcb-runtime-
 ```bash
 node scripts/hcb-cli.mjs check dsh-auto-review
 node scripts/badge.mjs dsh-auto-review > badge.svg
+node scripts/hcb-cli.mjs readiness plugins.json --target-host 0.3.0-rc.3
 
 # auditoría de evidencia v0.5 (dry run por defecto)
 node scripts/audit-entry.mjs dsh-plugin-guide

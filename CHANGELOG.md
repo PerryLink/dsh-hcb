@@ -1,5 +1,40 @@
 # Changelog
 
+## 0.16.0 — 2026-12-18
+
+- **Offline profile upgrade readiness** (`hcb-upgrade-readiness/1`):
+  `hcb readiness <manifest> --target-host <host>` (also
+  `scripts/readiness.mjs`) takes a simplified `name@version` profile/plugin
+  list and returns per plugin `ready` / `risk` / `unknown` with reasons and
+  evidence references. JSON and Markdown output; deterministic, no network, no
+  model, no clock. Exit 0 is a report, not a gate.
+- **Separate datasets stay separate.** The report joins the declared matrix
+  (143 rows at `0.2.2-rc.3`) and the runtime layer (rc.2 / rc.3, 83 rows each)
+  without merging them. Runtime `pass`/`pass-install-dump` and reviewed
+  `declared-compatible` are positive; runtime `fail`/`partial`, reviewed
+  `declared-incompatible`, an exact declared row whose `engines.dsh` range
+  excludes the target, and PEX `deprecated`/`yanked` are negative. Missing exact
+  evidence is `unknown`, not a failure. A target host that was not reviewed is
+  reported as such; merely admitting the range never becomes `ready`.
+- **Optional PEX join.** `--pex <feed-or-dir>` joins an independent PEX feed by
+  exact `name@version` and attaches record id/hash, yank/review state and
+  advisory count. PEX record hashes and advisory affected ranges are not
+  re-judged here.
+- **Auditable evidence references.** Each reference carries the repo-relative
+  path, a `--source-ref` URL (`main` default, pin a commit for audit trails)
+  and the file SHA-256. Runtime matrix hashes are verified against
+  `provenance.json` before use.
+- **Docs and tests.** New `docs/UPGRADE-READINESS.md`, README sections (en/zh)
+  and `docs/EVIDENCE.md` §12; 9 new readiness tests. Full suite: 26 pass,
+  0 fail; `npm run validate` and `npm run verify:runtime` still pass.
+- **Scope unchanged.** Runtime evidence is WSL2/Linux x64, `web` template,
+  install + dump-config + web boot only. Windows/macOS runtime evidence is
+  absent; external live issues (for example upstream discussion #15866) are
+  external facts, not HCB rows. No external profile validation (including any
+  "10 external profiles") is performed or claimed; this is not a security
+  certification or an official DeepSeek conclusion.
+- Version 0.16.0. Local only: no push, no tag, no npm publish.
+
 ## 0.15.0 — 2026-12-17
 
 - **Add a separate runtime-tested layer** under `data/runtime/`:

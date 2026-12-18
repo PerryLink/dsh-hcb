@@ -1,7 +1,23 @@
 #!/usr/bin/env node
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { runReadinessCli } from './lib/readiness.mjs';
+
+const USAGE = `usage:
+  hcb check <npm-package>
+  hcb readiness <manifest> [--target-host <dsh-version>] [--format json|markdown]
+                           [--out <file>] [--pex <feed-or-dir>] [--source-ref <ref>]`;
+
+const [, , cmd, ...args] = process.argv;
+
+if (cmd === 'readiness') {
+  const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  process.exit(await runReadinessCli(args, { repoRoot: REPO }));
+}
+
+const pkg = args[0];
+if (cmd !== 'check' || !pkg) { console.error(USAGE); process.exit(2); }
 const URLS = ['https://raw.githubusercontent.com/PerryLink/dsh-hcb/main/data/matrix.json','https://perrylink.github.io/dsh-hcb/data/matrix.json'];
-const [, , cmd, pkg] = process.argv;
-if (cmd !== 'check' || !pkg) { console.error('usage: hcb check <npm-package>'); process.exit(2); }
 let d = null;
 for (const u of URLS) { try { const r = await fetch(u, { signal: AbortSignal.timeout(8000) }); if (r.ok) { d = await r.json(); break; } } catch {} }
 if (!d) { console.error('failed to fetch matrix'); process.exit(3); }

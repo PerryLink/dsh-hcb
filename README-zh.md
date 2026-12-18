@@ -62,7 +62,7 @@ HCB 沿用 [dsh-standards](https://github.com/PerryLink/dsh-standards) 的模型
 
 规则：**跳过不是通过**；`static` 不是 `runtime`；**BOOST 不是闸门**；兼容性是包作者的声明，不是测试结果。见 [docs/TRACKS.md](docs/TRACKS.md)。
 
-## v0.15.0（schema v0.5）里有什么
+## v0.16.0（schema v0.5）里有什么
 
 | 文件 | 含义 |
 |---|---|
@@ -83,6 +83,9 @@ HCB 沿用 [dsh-standards](https://github.com/PerryLink/dsh-standards) 的模型
 | `data/runtime/<host>/` | 原样保存的 rc.2 / rc.3 运行输出（`matrix.json`、`plugins.json`、`provenance.json`、`evidence/`） |
 | `scripts/import-runtime.mjs` | 校验并导入已完成的 runtime 运行到 `data/runtime/<host>/` |
 | `scripts/verify-runtime.mjs` | 复算 runtime 层哈希，校验来源与索引 |
+| `scripts/readiness.mjs` | 离线的 profile 升级就绪 CLI（`hcb-upgrade-readiness/1`，JSON + Markdown） |
+| `scripts/lib/readiness.mjs` | readiness 清单解析、求值与格式化（无网络、无模型） |
+| `docs/UPGRADE-READINESS.md` | readiness 契约、优先级、证据范围与限制 |
 | `docs/EVIDENCE.md` | 证据契约与复跑指南 |
 | `.github/actions/check` | 可直接引用的 CI 检查 |
 | `index.html` | 静态查看器（GitHub Pages） |
@@ -149,6 +152,27 @@ HCB 以官方 `dsh-kit` 家族 roster（112 个包）为基准来衡量，而不
 - **pass 的含义**：证明 install + 包层组合 + 模块解析 + Loader tree 完整挂载到 `dsh web:` 启动行（`web` 模板）。不验证插件功能、凭据、真实 SaaS、模型调用、UI 交互、Windows/CUA/语音/桌面行为，也不验证 headless/acp/sdk 模板。
 - **来源与校验**：每个 host 目录含 `provenance.json`（来源仓库/commit/命令、矩阵与插件哈希、证据数量/字节）；所有证据文件哈希都在 `matrix.json` 中。`npm run verify:runtime` 会复算整个层并校验索引。详见 [`docs/EVIDENCE.md`](docs/EVIDENCE.md) §11。
 
+## 升级就绪（profile / 插件清单）
+
+`hcb readiness` 只用仓库内数据回答一个 profile 级问题：给定精确 `name@version` 插件清单与目标 DSH host，每个插件是 `ready`、`risk` 还是 `unknown`？
+
+```bash
+cat > plugins.json <<'EOF'
+["dsh-auto-review@0.15.6", "dsh-remote@1.6.10", "dsh-plugin-catalog@2026.1215.35449"]
+EOF
+node scripts/hcb-cli.mjs readiness plugins.json --target-host 0.3.0-rc.3 --format json
+node scripts/hcb-cli.mjs readiness plugins.json --target-host 0.3.0-rc.3 --format markdown
+```
+
+- **ready** — 目标 host 对精确版本有正面 HCB 证据（runtime pass/pass-install-dump，或已复核的 declared-compatible 行），且没有负面信号。
+- **risk** — 存在负面信号：runtime fail/partial、已复核的 declared-incompatible 行、声明的 `engines.dsh` 范围排除目标 host，或可选 PEX 记录为 `deprecated`/`yanked`。
+- **unknown** — 目标 host 没有精确证据（不是失败结论）。
+
+清单接受纯文本 `name@version` 列表、JSON 数组、`{"plugins":[...]}` 或 `{"dependencies":{"name":"version"}}`。报告是确定性的，不联网、不调用模型。`--pex <feed-dir>` 可选地按 `name@version` 关联 PEX 记录，并附上其 id/hash、yank/review 状态与引用。证据引用带仓库相对路径、`--source-ref` 固定的 URL 与文件 SHA-256；行状态直接取自 HCB，不做推断。默认目标是最新 runtime host。
+
+范围：runtime 证据来自 WSL2/Linux x64、`web` 模板、install + dump-config + web boot；不覆盖 Windows/macOS 运行时。声明行是 `latestHost=0.2.2-rc.3` 的 143 行快照，未针对 0.3.0-rc.2/rc.3 重新复核。外部 live 问题（例如上游讨论
+[deepseek-ai/deepseek-harness#15866](https://github.com/deepseek-ai/deepseek-harness/discussions/15866)，一个 Windows 沙箱报告）只作为外部事实引用，不编码为 HCB 行。没有执行任何外部 profile 验证，也不宣称“10 个外部 profile”。这**不是安全认证，也不是官方 DeepSeek 结论**。完整契约、优先级与限制见 [`docs/UPGRADE-READINESS.md`](docs/UPGRADE-READINESS.md)。
+
 ## CLI
 
 ![dsh-hcb 动图：仓库自带 CLI 的真实运行 —— dsh-auto-review 这一行解析为 declared-compatible、ENTRY=runtime FLOW=manual、证据 tested、gate 为 production-candidate；随后 coverage 打印按 roster 分组后的 143 行矩阵](docs/assets/dsh-hcb-demo.gif)
@@ -158,6 +182,7 @@ HCB 以官方 `dsh-kit` 家族 roster（112 个包）为基准来衡量，而不
 ```bash
 node scripts/hcb-cli.mjs check dsh-auto-review
 node scripts/badge.mjs dsh-auto-review > badge.svg
+node scripts/hcb-cli.mjs readiness plugins.json --target-host 0.3.0-rc.3
 
 # v0.5 证据审计（默认 dry run）
 node scripts/audit-entry.mjs dsh-plugin-guide
@@ -196,9 +221,11 @@ python3 -m http.server 8080   # 打开 index.html
 ## 这不是什么
 
 - 不是安全审计。声明的能力 ≠ 实际行为。
-- 不是运行时测试。`checked` 是静态 tarball 检查；只有 `tested` 才意味着有宿主启动过它。
+- 不是功能测试。`checked` 是静态 tarball 检查；runtime 层记录的是指定 host 上的 install + dump-config + web boot，不验证插件功能、凭据或 SaaS。
 - 不是排名。没有总分；ENTRY/FLOW/BOOST 彼此分开。
 - 不是认证。`production-candidate` 只表示 HCB 在它所知道的检查里没发现阻塞。
+- 不是安全认证，也不是官方 DeepSeek 结论。readiness 里的 `ready` 是兼容性/证据信号，不是安全 verdict；PEX 的 deprecated/yanked 是生命周期信号，不是安全审计。
+- 不是 profile 校验器。`hcb readiness` 只评估 `name@version` 列表；不解析真实 profile、不组合宿主，也不验证 10 个外部 profile（未执行任何外部 profile 验证）。
 - 不是官方。不要用 DeepSeek 的名字/标志暗示背书。
 
 ## 路线图
@@ -214,6 +241,7 @@ python3 -m http.server 8080   # 打开 index.html
 - **v0.10.2** 统一检查器：用 `1.7.0` 重审仍停留在 `dsh-standards@1.6.10` 的 95 行（143/143 现在都是 1.7.0；ENTRY 仍是 141 `recognized` + 2 `failed`），把 1.7.0 设为默认，并用 `row.evidence.checker` 标注历史行。
 - **v0.10.3** 吸收 `dsh-lsp-actions@0.5.21`、`dsh-doublecheck@0.9.32`、`dsh-memento@0.5.31` 与 `dsh-session-sync@0.3.2`：四次 `1.7.0` 重审，全部 `recognized`（13/14，0 阻塞）；声明轨道 5 -> 9；ENTRY/gate 不变（141 `recognized` + 2 `failed`；2 blocked / 21 review / 120 pilot）。
 - **v0.11.1** 吸收 12 个新版本（`dsh-research-report@0.4.2` 到 `dsh-test-drive@0.3.26`）：12 次 `1.7.0` 重审，全部 `recognized`（13/14，0 阻塞），52 条能力，声明轨道 9 -> 21；九个高能力行从 `pilot` 移到 `review`，因此闸门是 2 blocked / 30 review / 110 pilot / 1 production-candidate。`dsh-mcp-panel`（0.6.32 未发布）与 `dsh-click`（0.3.29；0.3.30 在定范围时尚未发布）保持旧版本。
+- **v0.16.0** 新增离线 profile 升级就绪（`hcb-upgrade-readiness/1`），合并声明矩阵、两个 runtime host 与可选 PEX feed；两层数据保持分离，每条结论都限定在证据范围内。
 - **v1.0** 稳定 schema + CI action + 每周刷新 + DOI。
 
 ## 许可

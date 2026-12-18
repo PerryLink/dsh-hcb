@@ -63,7 +63,7 @@ Rules: **a skip is not a pass**; `static` is not `runtime`; **BOOST is not a gat
 
 *Structure: collect → audit → gate; `data/matrix.json` is the source, `row.evidence.checker` labels every audit, and declared/checked/tested are the three evidence levels — a skip is not a pass and static is not runtime. The token labels inside the diagram are the real file, script and track names, so the same picture serves all five languages.*
 
-## What is in v0.15.0 (schema v0.5)
+## What is in v0.16.0 (schema v0.5)
 
 | File | Meaning |
 |---|---|
@@ -84,6 +84,9 @@ Rules: **a skip is not a pass**; `static` is not `runtime`; **BOOST is not a gat
 | `data/runtime/<host>/` | verbatim rc.2 / rc.3 run output (`matrix.json`, `plugins.json`, `provenance.json`, `evidence/`) |
 | `scripts/import-runtime.mjs` | verify and import a completed runtime run into `data/runtime/<host>/` |
 | `scripts/verify-runtime.mjs` | re-hash the runtime layer, verify provenance and the index |
+| `scripts/readiness.mjs` | offline profile upgrade-readiness CLI (`hcb-upgrade-readiness/1`, JSON + Markdown) |
+| `scripts/lib/readiness.mjs` | readiness manifest parser, evaluator and formatters (no network, no model) |
+| `docs/UPGRADE-READINESS.md` | readiness contract, precedence, evidence scope and limits |
 | `docs/EVIDENCE.md` | evidence contract and re-run guide |
 | `.github/actions/check` | drop-in CI check |
 | `index.html` | static viewer (GitHub Pages) |
@@ -211,6 +214,48 @@ evidence is never relabeled rc.3.
   to re-hash the whole layer and validate the index against the declared matrix.
   See [`docs/EVIDENCE.md`](docs/EVIDENCE.md) §11.
 
+## Upgrade readiness (profile / plugin list)
+
+`hcb readiness` answers a profile-level question from checked-in data only: for
+a list of exact `name@version` plugins and a target DSH host, is each plugin
+`ready`, `risk` or `unknown`?
+
+```bash
+cat > plugins.json <<'EOF'
+["dsh-auto-review@0.15.6", "dsh-remote@1.6.10", "dsh-plugin-catalog@2026.1215.35449"]
+EOF
+node scripts/hcb-cli.mjs readiness plugins.json --target-host 0.3.0-rc.3 --format json
+node scripts/hcb-cli.mjs readiness plugins.json --target-host 0.3.0-rc.3 --format markdown
+```
+
+- **ready** — positive HCB evidence for the exact version on the target host
+  (runtime pass/pass-install-dump, or a reviewed declared-compatible row) and no
+  negative signal.
+- **risk** — a negative signal: runtime fail/partial, a reviewed
+  declared-incompatible row, a declared `engines.dsh` range that excludes the
+  target, or an optional PEX record marked `deprecated`/`yanked`.
+- **unknown** — no exact evidence for the target host (not a failure verdict).
+
+The manifest accepts a plain `name@version` list, a JSON array,
+`{"plugins":[...]}` or `{"dependencies":{"name":"version"}}`. The report is
+deterministic, offline and model-free. `--pex <feed-dir>` optionally joins PEX
+records by `name@version` and attaches their id/hash, yank/review state and
+refs. Evidence references carry the repo-relative path, the pinned
+`--source-ref` URL and the file SHA-256; the row status is the HCB value, never
+inferred. The default target is the latest runtime host.
+
+Scope: runtime evidence is WSL2/Linux x64, `web` template, install +
+dump-config + web boot only. Declared rows are the 143-row snapshot at
+`latestHost=0.2.2-rc.3`; they were not re-reviewed for 0.3.0-rc.2/rc.3. Windows
+and macOS runtime evidence is not present. External live issues (for example
+upstream discussion
+[deepseek-ai/deepseek-harness#15866](https://github.com/deepseek-ai/deepseek-harness/discussions/15866),
+a Windows sandbox report) are external facts, not encoded as HCB rows. No
+external profile (and no "10 external profiles") validation has been run or is
+claimed. This is **not a security certification and not an official DeepSeek
+conclusion**. See [`docs/UPGRADE-READINESS.md`](docs/UPGRADE-READINESS.md) for
+the full contract, precedence and limitations.
+
 ## CLI
 
 ![dsh-hcb: a real run of the checked-in CLI — the dsh-auto-review row resolves to declared-compatible, ENTRY=runtime FLOW=manual, tested evidence and a production-candidate gate, then coverage prints the 143-row matrix grouped by roster group](docs/assets/dsh-hcb-demo.gif)
@@ -220,6 +265,7 @@ evidence is never relabeled rc.3.
 ```bash
 node scripts/hcb-cli.mjs check dsh-auto-review
 node scripts/badge.mjs dsh-auto-review > badge.svg
+node scripts/hcb-cli.mjs readiness plugins.json --target-host 0.3.0-rc.3
 
 # v0.5 evidence audit (dry run by default)
 node scripts/audit-entry.mjs dsh-plugin-guide
@@ -263,6 +309,12 @@ It prints compatibility + tracks + gate; fails only on `declared-incompatible` b
 - Not feature testing. `checked` is a static tarball check. The separate runtime layer records install + dump-config + web boot on Linux/WSL for the named host; it does not exercise plugin features, credentials, SaaS connectors, model behaviour, or non-web templates.
 - Not a ranking. No total score; ENTRY/FLOW/BOOST are separate.
 - Not a certification. `production-candidate` only means HCB found no blocker in the checks it knows.
+- Not a security certification or official DeepSeek conclusion. `ready` in a
+  readiness report is a compatibility/evidence signal, not a safety verdict;
+  PEX deprecation/yank is a lifecycle signal, not a safety audit.
+- Not a profile validator. `hcb readiness` evaluates a `name@version` list; it
+  does not parse a real profile, compose a host or validate 10 external
+  profiles (no external profile validation is claimed).
 - Not official. Do not use the DeepSeek name/logo to imply endorsement.
 
 ## Roadmap
@@ -279,6 +331,7 @@ It prints compatibility + tracks + gate; fails only on `declared-incompatible` b
 - **v0.10.3** absorb `dsh-lsp-actions@0.5.21`, `dsh-doublecheck@0.9.32`, `dsh-memento@0.5.31` and `dsh-session-sync@0.3.2`: four `1.7.0` re-audits, all `recognized` (13/14, 0 blocking); declared tracks 5 -> 9; ENTRY/gate unchanged (141 `recognized` + 2 `failed`; 2 blocked / 21 review / 120 pilot).
 - **v0.11.1** absorb 12 new releases (`dsh-research-report@0.4.2` through `dsh-test-drive@0.3.26`): 12 `1.7.0` re-audits, all `recognized` (13/14, 0 blocking), 52 capability entries, declared tracks 9 -> 21; nine high-capability rows move `pilot` -> `review`, so gate is 2 blocked / 30 review / 110 pilot / 1 production-candidate. `dsh-mcp-panel` (0.6.32 not published) and `dsh-click` (0.3.29; 0.3.30 was staged at scope time) stay at their old versions.
 - **v0.15.0** add the separate runtime-tested layer: import the rc.2 83-row run, re-run the same list on rc.3, add provenance/evidence verification, and keep the declared 143-row matrix unchanged at its 0.2.2-rc.3 snapshot.
+- **v0.16.0** add offline profile upgrade readiness (`hcb-upgrade-readiness/1`) joining the declared matrix, both runtime hosts and an optional PEX feed; keep the datasets separate and every verdict evidence-scoped.
 - **v1.0** stable schema + CI action + weekly refresh + DOI.
 
 ## License

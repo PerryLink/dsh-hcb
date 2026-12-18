@@ -62,7 +62,7 @@ HCB [dsh-standards](https://github.com/PerryLink/dsh-standards) का मॉड
 
 नियम: **skip, pass नहीं है**; `static` `runtime` नहीं है; **BOOST कोई गेट नहीं है**; कम्पैटिबिलिटी पैकेज लेखक का दावा है, परीक्षण परिणाम नहीं। देखें [docs/TRACKS.md](docs/TRACKS.md)।
 
-## v0.15.0 (schema v0.5) में क्या है
+## v0.16.0 (schema v0.5) में क्या है
 
 | फ़ाइल | अर्थ |
 |---|---|
@@ -149,6 +149,21 @@ HCB को मानक `dsh-kit` परिवार roster (112 पैकेज
 - **pass का अर्थ:** install + layer composition + module resolution + Loader tree का पूरा माउंट `dsh web:` startup लाइन तक (`web` template)। यह सुविधाएँ, credentials, असली SaaS, model calls, UI interaction, Windows/CUA/voice/desktop या headless/acp/sdk templates परीक्षित नहीं करता।
 - **Provenance और सत्यापन:** हर host फ़ोल्डर में `provenance.json` और प्रति-फ़ाइल hashes हैं; `npm run verify:runtime` पूरी परत दोबारा जाँचता है और सूचकांक सत्यापित करता है। विवरण [`docs/EVIDENCE.md`](docs/EVIDENCE.md) §11 में।
 
+## अपग्रेड तैयारी (profile / प्लगइन सूची)
+
+`hcb readiness` केवल रिपॉज़िटरी के डेटा से बताता है कि लक्ष्य DSH host के लिए प्रत्येक सटीक `name@version` प्लगइन `ready`, `risk` या `unknown` है या नहीं।
+
+```bash
+node scripts/hcb-cli.mjs readiness plugins.json --target-host 0.3.0-rc.3 --format json
+node scripts/hcb-cli.mjs readiness plugins.json --target-host 0.3.0-rc.3 --format markdown
+```
+
+- **ready** — लक्ष्य host पर सटीक संस्करण के लिए सकारात्मक HCB प्रमाण (runtime pass/pass-install-dump, या समीक्षित declared-compatible पंक्ति) और कोई नकारात्मक संकेत नहीं।
+- **risk** — नकारात्मक संकेत: runtime fail/partial, समीक्षित declared-incompatible पंक्ति, घोषित `engines.dsh` रेंज जो लक्ष्य host को बाहर करती है, या PEX रिकॉर्ड `deprecated`/`yanked`।
+- **unknown** — लक्ष्य host के लिए सटीक प्रमाण नहीं (यह असफलता का निर्णय नहीं है)।
+
+सूची के रूप में सादा टेक्स्ट `name@version`, JSON array, `{"plugins":[...]}` या `{"dependencies":{"name":"version"}}` स्वीकार्य हैं। रिपोर्ट निश्चित (deterministic) है, नेटवर्क/मॉडल नहीं; `--pex` वैकल्पिक रूप से PEX रिकॉर्ड जोड़ता है। runtime प्रमाण WSL2/Linux x64, `web` टेम्पलेट, install + dump-config + web boot तक सीमित है; Windows/macOS का अभाव है। घोषित मैट्रिक्स (143 पंक्तियाँ, `latestHost=0.2.2-rc.3`) को 0.3.0-rc.2/rc.3 के लिए पुनः समीक्षित नहीं किया गया। बाहरी live मुद्दे (जैसे upstream [deepseek-ai/deepseek-harness#15866](https://github.com/deepseek-ai/deepseek-harness/discussions/15866)) बाहरी तथ्य हैं, HCB पंक्तियाँ नहीं। किसी बाहरी profile (या "10 external profiles") का सत्यापन नहीं किया गया। **यह सुरक्षा प्रमाणन या आधिकारिक DeepSeek निष्कर्ष नहीं है।** पूर्ण अनुबंध: [`docs/UPGRADE-READINESS.md`](docs/UPGRADE-READINESS.md)।
+
 ## CLI
 
 ![dsh-hcb: रिपॉज़िटरी में शामिल CLI का असली रन — dsh-auto-review पंक्ति declared-compatible, ENTRY=runtime FLOW=manual, tested एविडेंस और production-candidate gate पर पहुँचती है; फिर coverage 143-पंक्ति मैट्रिक्स को roster समूह के अनुसार छापता है](docs/assets/dsh-hcb-demo.gif)
@@ -158,6 +173,7 @@ HCB को मानक `dsh-kit` परिवार roster (112 पैकेज
 ```bash
 node scripts/hcb-cli.mjs check dsh-auto-review
 node scripts/badge.mjs dsh-auto-review > badge.svg
+node scripts/hcb-cli.mjs readiness plugins.json --target-host 0.3.0-rc.3
 
 # v0.5 एविडेंस ऑडिट (डिफ़ॉल्ट dry run)
 node scripts/audit-entry.mjs dsh-plugin-guide
