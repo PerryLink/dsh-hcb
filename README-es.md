@@ -25,7 +25,7 @@
 
 **Oficial:** [GitHub (canónico)](https://github.com/PerryLink/dsh-hcb) · [npm](https://www.npmjs.com/package/dsh-hcb) · [espejo Gitee](https://gitee.com/perrylink/dsh-hcb) · [espejo GitCode](https://gitcode.com/PerryLink/dsh-hcb)
 
-**Último host declarado:** 0.2.2-rc.3 (instantánea declarada de 143 filas, 2026-11-15) · **Último host runtime-tested:** 0.3.0-rc.3 (capa separada; ver abajo)
+**Último host declarado:** 0.3.0-rc.4 (instantánea declarada de 143 filas, 2026-12-19) · **Último host runtime-tested:** 0.3.0-rc.3 (capa separada; ver abajo)
 
 ```bash
 npx dsh-hcb check dsh-auto-review
@@ -62,7 +62,7 @@ HCB sigue el modelo de [dsh-standards](https://github.com/PerryLink/dsh-standard
 
 Reglas: **un skip no es un pass**; `static` no es `runtime`; **BOOST no es una compuerta**; la compatibilidad es una afirmación del autor del paquete, no un resultado de test. Ver [docs/TRACKS.md](docs/TRACKS.md).
 
-## Qué hay en v0.16.0 (schema v0.5)
+## Qué hay en v0.16.1 (schema v0.5)
 
 | Archivo | Significado |
 |---|---|
@@ -97,37 +97,38 @@ Reglas: **un skip no es un pass**; `static` no es `runtime`; **BOOST no es una c
 
 v0.5 entrega la maquinaria de `declared` y `checked`. `tested` está definido pero no lo produce `audit-entry.mjs`; el script es intencionadamente solo estático. Ver [`docs/EVIDENCE.md`](docs/EVIDENCE.md) para el contrato de campos, la semántica de fallo / blocked y los comandos exactos de re-ejecución.
 
-## Cobertura declarada (2026-11-15, datos v0.14.0)
+## Cobertura declarada (2026-12-19, datos v0.16.1)
 
-Esta sección es la **matriz de compatibilidad declarada**: 143 filas con `latestHost=0.2.2-rc.3`. Estas filas **no** se revisaron de nuevo para DSH 0.3.0-rc.2 ni 0.3.0-rc.3; la evidencia runtime es un conjunto de datos separado más abajo.
+Esta sección es la **matriz de compatibilidad declarada**: 143 filas con `latestHost=0.3.0-rc.4`. La compatibilidad con rc.4 se calcula a partir del rango `engines.dsh` / peer de DSH declarado por cada paquete; las filas **no** se revisaron en runtime para DSH 0.3.0-rc.4, y la evidencia runtime es un conjunto de datos separado abajo. El `collect` del 2026-12-19 actualizó 126 filas a versiones npm más nuevas; como solo conserva evidencia `checked`/`tested` para la misma versión exacta, esas filas volvieron a `declared`. En esta instantánea no existía 0.3.0 stable. Las imágenes son ilustraciones históricas; los números de esta sección son actuales.
 
 - **143 plugins** = la familia completa de 112 paquetes dsh-kit (34 mainline-default + 53 opt-in + 10 catalog-only + 15 domain) + 31 externos
 - **123** declaran `engines.dsh`; **20** son `unknown`
-- **21** declaran `dsh.standards`; **122** son `not-declared`
-- ENTRY: **14 `runtime` + 127 `recognized` + 2 `failed`** (129 checked + 14 tested), 0 `not-run`, 0 `unknown` — filas runtime: guide, budget, defend, mask, memento, observe, test-drive, checkpoint-rewind, claude-move, data-quality, doublecheck, session-sync, auto-review, permission-rules (todas G0–G3, host 0.2.2-rc.3)
-- FLOW: **3 `manual` + 18 `not-run` + 122 `unknown`** — `manual` no es `runtime`; ningún plugin tiene una afirmación FLOW de runtime
-- Evidencia: **0 `declared`, 129 `checked`, 14 `tested`**. Las 14 filas tested pasaron un arranque G0–G3 real en el host 0.2.2-rc.3; el resto son `checked` estáticos.
-- Checker: **143/143 filas con `dsh-standards@1.7.0`** (0 filas siguen en `1.6.10`). v0.10.2 re-auditó las 95 filas que aún llevaban `1.6.10`; v0.10.3 re-auditó las cuatro filas actualizadas; v0.11.1 re-auditó los 12 refrescos de release. ENTRY ahora es **14 `runtime` + 127 `recognized` + 2 `failed`** y cada fila está etiquetada por `row.evidence.checker`.
-- Riesgo: 13 high, 66 medium, 64 unknown (antes 3 / 63 / 77 — las filas refrescadas ya declaran capacidades)
-- Compuerta: 2 `blocked` (`dsh-checkers` y `dsh-session-fork`, ambos con ENTRY `failed`), 31 `review`, 108 `pilot`, **2 `production-candidate`** (`dsh-auto-review` y `dsh-plugin-guide`: ENTRY runtime + FLOW manual + riesgo medium). Nueve de las filas refrescadas de alta capacidad pasaron de `pilot` a `review`.
+- **6** declaran `dsh.standards`; **137** son `not-declared`
+- ENTRY: **17 `recognized` + 1 `failed` + 4 `not-run` + 121 `unknown`** (17 checked + 126 declared); ninguna fila `runtime` en esta instantánea
+- FLOW: **0 `manual` + 6 `not-run` + 137 `unknown`** — `manual` no es `runtime`; ningún plugin tiene una afirmación FLOW de runtime
+- BOOST: **0 `measured` + 6 `not-measured` + 137 `unknown`**
+- Evidencia: **126 `declared`, 17 `checked`, 0 `tested`**. Las 126 filas se reiniciaron porque cambiaron sus versiones; los informes `checked`/`tested` de versiones anteriores siguen en el historial de git y en `evidence/`.
+- Checker: **17/143 filas** tienen un informe estático de `dsh-standards@1.7.0`; 126 filas son `declared` sin informe almacenado. "checked" significa solo la inspección estática del tarball.
+- Riesgo: 3 high, 67 medium, 73 unknown
+- Compuerta: 1 `blocked` (`dsh-session-fork@0.4.0`, ENTRY `failed`), 22 `review`, 120 `pilot`, 0 `production-candidate`. Las dos filas que eran `production-candidate` el 2026-11-15 (`dsh-auto-review` y `dsh-plugin-guide`) pasaron a versiones nuevas y ahora están en `pilot`.
 
 > La adopción casi nula de `dsh.standards` es en sí misma un hallazgo. La compuerta es una **heurística de compatibilidad/riesgo**, no una nota de calidad.
 
-## Cobertura frente al roster canónico (2026-11-15)
+## Cobertura frente al roster canónico (2026-12-19)
 
 HCB se mide contra el roster canónico de la familia `dsh-kit` (112 paquetes), no contra una lista improvisada:
 
 | Grupo | Total | Cubierto por HCB | Checked | Faltan | Tracks declarados | Compatibilidad declarada |
 |---|---:|---:|---:|---:|---:|---:|
-| mainline-default | 34 | 34 | 34 | 0 | 21 | 34 |
-| mainline-opt-in | 53 | 53 | 53 | 0 | 0 | 53 |
-| catalog-only | 10 | 10 | 10 | 0 | 0 | 10 |
-| domain | 15 | 15 | 15 | 0 | 0 | 15 |
-| external | 31 | 31 | 31 | 0 | 0 | 11 |
+| mainline-default | 34 | 34 | 1 | 0 | 6 | 34 |
+| mainline-opt-in | 53 | 53 | 0 | 0 | 0 | 53 |
+| catalog-only | 10 | 10 | 0 | 0 | 0 | 10 |
+| domain | 15 | 15 | 0 | 0 | 0 | 15 |
+| external | 31 | 31 | 16 | 0 | 0 | 11 |
 
-**112 / 112 paquetes de la familia (100%) están cubiertos y `checked`**, y también **los 31 plugins externos**. La cobertura es completa, pero **la profundidad de evidencia no**: solo 21 plugins declaran tracks y 14 tienen ENTRY runtime. v0.6.0 añadió el pipeline estático `checked` para todo el conjunto mainline-default (34/34); v0.7.0 empezó mainline-opt-in (19/53); v0.8.0 termina las 53 filas opt-in y añade las 2 primeras filas catalog-only (96 checked en total); v0.8.2 refresca tres versiones cambiadas, mantiene `checked` en 96 y re-audita `dsh-permission-rules` con el checker de 16 IDs 1.7.0 (restaurando `recognized`). v0.9.0 audita las últimas 8 filas catalog-only y las 15 domain con `dsh-standards@1.7.0` (23 nuevas; 96 -> 119 checked) y cierra la familia en 112/112 `checked`. **v0.10.0 audita las últimas 24 filas externas `declared` con `dsh-standards@1.7.0` (119 -> 143 checked): 23 `recognized`, 1 `failed` (`dsh-session-fork@0.4.0`, tarball publicado sin su `lib/index.js` declarado).** **v0.10.2 re-audita las 95 filas que aún llevaban `1.6.10` con `dsh-standards@1.7.0` (0 movimientos de ENTRY/compuerta; las 143 filas registran ahora 1.7.0), y 1.7.0 pasa a ser el checker por defecto.** **v0.10.3 absorbe cuatro releases nuevos — `dsh-lsp-actions@0.5.21`, `dsh-doublecheck@0.9.32`, `dsh-memento@0.5.31`, `dsh-session-sync@0.3.2` — re-audita los cuatro con `1.7.0` (todos `recognized`, 13/14 checks, 0 blocking) y registra sus nuevas declaraciones `dsh.standards` (tracks declarados 5 -> 9; reparto de compuerta sin cambios).** **v0.11.1 absorbe 12 releases nuevos — `dsh-research-report@0.4.2`, `dsh-local-ai@0.2.27`, `dsh-industry-research@0.3.26`, `dsh-checkpoint-rewind@0.6.35`, `dsh-defend@0.3.28`, `dsh-claude-move@0.4.20`, `dsh-budget@0.4.26`, `dsh-data-quality@0.3.27`, `dsh-mask@0.2.25`, `dsh-fund-research@0.5.4`, `dsh-observe@0.2.28`, `dsh-test-drive@0.3.26` — re-audita los 12 con `1.7.0` (todos `recognized`, 13/14 checks, 0 blocking), registra 52 entradas de capacidad y 12 declaraciones `dsh.standards` nuevas (tracks declarados 9 -> 21).** Las 143 filas declaradas aún carecen de revisión runtime; la capa runtime-tested separada de abajo es el primer conjunto de evidencia runtime.
+**Las 143 filas están cubiertas** (112/112 de la familia + 31 externos); 17 son `checked` (1 mainline-default + 16 external) y 126 son `declared`. La cobertura es completa, pero **la profundidad de evidencia es baja**: solo 6 plugins declaran tracks y ninguna fila tiene ENTRY runtime en esta capa declarada. El historial de auditoría v0.6–v0.11.1 está en `CHANGELOG.md`; las instantáneas anteriores y su evidencia siguen en el historial de git.
 
-Ejecuta `npm run coverage` para reproducir; la salida derivada de la matriz es la autoritativa (el `data/coverage.json` commiteado es una instantánea histórica).
+Ejecuta `npm run coverage` para reproducir; la salida derivada de la matriz es la autoritativa (el `data/coverage.json` commiteado se regeneró para esta instantánea).
 
 ## Capa runtime-tested (2026-12-17)
 
@@ -139,13 +140,13 @@ El runner [dsh-hcb-runtime-matrix](https://github.com/PerryLink/dsh-hcb-runtime-
 | 0.3.0-rc.3 | 83 (76 / 7) | 75 | 2 | 0 | 6 | 564 archivos / 4,823,233 B | 2026-12-17 |
 | **total** | **166 (152 / 14)** | **151** | **4** | **0** | **11** | **1,131 archivos / 9,673,105 B** | |
 
-- **Último host runtime-tested: 0.3.0-rc.3** (`data/runtime/index.json#latestHost`). El `latestHost` de la matriz declarada sigue siendo **0.2.2-rc.3**; las dos capas no se fusionan.
+- **Último host runtime-tested: 0.3.0-rc.3** (`data/runtime/index.json#latestHost`). El `latestHost` de la matriz declarada es **0.3.0-rc.4** tras la actualización del 2026-12-19; las dos capas no se fusionan (ver el límite de cobertura abajo).
 - **Re-ejecución rc.3:** la misma lista de 83 filas; las 30 filas oficiales `@deepseek-ai/*` y el control build-gate de tencent-meeting se re-fijaron a `0.3.0-rc.3` (31 specs en total). Las filas comunitarias y de PerryLink/HCB mantuvieron sus versiones del 2026-12-15; los controles bare-name siguieron sin versión. Comando y origen en `data/runtime/0.3.0-rc.3/provenance.json`. Ventana 2026-12-17 04:42:12–04:48:58 UTC (6m34s; bootstrap 32.1s), Node v24.22.3 / npm 11.19.1 / pnpm 12.21.0 / WSL2 Linux x64; el runtime del host fue una copia temporal Linux-native de npm `@deepseek-ai/dsh@0.3.0-rc.3`.
 - **Fallos rc.3 (6):** `community-remote` (`dsh-remote@1.6.10` no admite rc.3 en `engines.dsh`), `control-remote-unpinned` (nombre desnudo resuelto a 1.6.11 y rechazado), `control-tencent-meeting-build-gate` (la aprobación de builds sigue bloqueando `@tencentcloud/tmeet@1.1.3`), `official-cua-mcp` (el mismo gate bloquea 3 paquetes), `community-agent-compare` (4.0.0 solo declara hasta rc.2) y `community-ops` (0.5.8 solo declara hasta rc.2). **0 fallos/timeouts de boot**; 2 filas son `pass-install-dump` por diseño (`dsh-plugin-catalog` y `dsh-hcb`, que no son bundles).
 - **Cambios de estado frente a rc.2 (5):** `community-remote`, `community-agent-compare` y `community-ops` pasan de pass a fail; `control-union-search-unpinned` (resuelto 0.41.81) y `control-cost-meter-unpinned` (resuelto 1.9.117) pasan de fail a pass, por ventana de release-age, no por un arreglo del plugin.
 - **Fallos rc.2 (5):** `official-cua-mcp` más 4 controles (remote, tencent-meeting, union-search, cost-meter).
 - **Valores por defecto de rc.3:** desde 0.3.0-rc.3 CUA está activo por defecto y el preset Chat se limita a web search/fetch. Esta ejecución solo hace install + dump-config + web boot: las 75 filas booteables pasaron; `dsh-cua-mcp` sigue bloqueado en install, así que no se concluye nada sobre la función CUA, y Chat no se probó interactivamente.
-- **Límite de cobertura (no 143 filas probadas):** la matriz declarada tiene 143 filas en 0.2.2-rc.3; la capa runtime cubre 83 versiones de paquete por host. Solo 7 nombres se solapan y **ninguno en el mismo `name@version`** (`declaredMatrix.runtimeOverlap`). Las 143 filas declaradas **no** se revisaron de nuevo para 0.3.0-rc.2/rc.3, así que no se afirma que estén probadas en runtime. Las 14 filas `tested` de la matriz declarada son otra capa G0–G3 anclada en 0.2.2-rc.3.
+- **Límite de cobertura (no 143 filas probadas):** la matriz declarada tiene 143 filas en 0.3.0-rc.4; la capa runtime cubre 83 versiones de paquete por host. Solo 7 nombres se solapan y **ninguno en el mismo `name@version`** (`declaredMatrix.runtimeOverlap`). Las 143 filas declaradas **no** se revisaron en runtime para 0.3.0-rc.2/rc.3/rc.4, así que no se afirma que estén probadas en runtime. La matriz declarada ahora registra 0 filas `tested` (las 14 históricas estaban ancladas en 0.2.2-rc.3 y siguen en el historial de git).
 - **Qué prueba un pass:** install + composición de capas + resolución de módulos + montaje completo del Loader tree hasta la línea `dsh web:` (plantilla `web`). No prueba funciones, credenciales, SaaS reales, llamadas a modelos, interacción de UI, Windows/CUA/voz/escritorio ni plantillas headless/acp/sdk.
 - **Provenance y verificación:** cada carpeta de host incluye `provenance.json` y hashes por archivo; `npm run verify:runtime` recalcula toda la capa y valida el índice. Detalles en [`docs/EVIDENCE.md`](docs/EVIDENCE.md) §11.
 
@@ -162,13 +163,13 @@ node scripts/hcb-cli.mjs readiness plugins.json --target-host 0.3.0-rc.3 --forma
 - **risk** — señal negativa: runtime fail/partial, fila declared-incompatible revisada, rango `engines.dsh` declarado que excluye el host objetivo, o registro PEX `deprecated`/`yanked`.
 - **unknown** — no hay evidencia exacta para el host objetivo (no es un veredicto de fallo).
 
-La lista acepta texto `name@version`, array JSON, `{"plugins":[...]}` o `{"dependencies":{"name":"version"}}`. Informe determinista, sin red ni modelo; `--pex` asocia opcionalmente registros PEX. La evidencia runtime es WSL2/Linux x64, plantilla `web`, install + dump-config + web boot; faltan Windows y macOS. La matriz declarada (143 filas, `latestHost=0.2.2-rc.3`) no se revisó para 0.3.0-rc.2/rc.3. Los problemas live externos (por ejemplo la discusión upstream [deepseek-ai/deepseek-harness#15866](https://github.com/deepseek-ai/deepseek-harness/discussions/15866)) son hechos externos, no filas HCB. No se ha validado ningún profile externo (ni "10 external profiles"). **No es una certificación de seguridad ni una conclusión oficial de DeepSeek.** Contrato completo: [`docs/UPGRADE-READINESS.md`](docs/UPGRADE-READINESS.md).
+La lista acepta texto `name@version`, array JSON, `{"plugins":[...]}` o `{"dependencies":{"name":"version"}}`. Informe determinista, sin red ni modelo; `--pex` asocia opcionalmente registros PEX. La evidencia runtime es WSL2/Linux x64, plantilla `web`, install + dump-config + web boot; faltan Windows y macOS. La matriz declarada (143 filas, `latestHost=0.3.0-rc.4`, 2026-12-19) no se revisó en runtime para 0.3.0-rc.2/rc.3/rc.4. Los problemas live externos (por ejemplo la discusión upstream [deepseek-ai/deepseek-harness#15866](https://github.com/deepseek-ai/deepseek-harness/discussions/15866)) son hechos externos, no filas HCB. No se ha validado ningún profile externo (ni "10 external profiles"). **No es una certificación de seguridad ni una conclusión oficial de DeepSeek.** Contrato completo: [`docs/UPGRADE-READINESS.md`](docs/UPGRADE-READINESS.md).
 
 ## CLI
 
-![dsh-hcb: una ejecución real del CLI incluido en el repo — la fila dsh-auto-review resuelve a declared-compatible, ENTRY=runtime FLOW=manual, evidencia tested y gate production-candidate; después coverage imprime la matriz de 143 filas agrupada por grupo del roster](docs/assets/dsh-hcb-demo.gif)
+![dsh-hcb: ejecución histórica del CLI — salida de check para dsh-auto-review y coverage de la matriz de 143 filas agrupada por roster](docs/assets/dsh-hcb-demo.gif)
 
-*Animado: la salida real de los scripts incluidos en el repo sobre la matriz commiteada (`node scripts/hcb-cli.mjs check dsh-auto-review`, luego `node scripts/coverage.mjs`; re-ejecutado el 2026-11-21, sin red). Cada número lo leen los scripts de `data/matrix.json`, no está escrito a mano en el README.*
+*Captura histórica (2026-11-21) de la salida real de los scripts del repo sobre la matriz de entonces (`node scripts/hcb-cli.mjs check dsh-auto-review`, luego `node scripts/coverage.mjs`; sin red). La salida actual difiere tras la actualización del 2026-12-19; cada número lo leen los scripts de `data/matrix.json`, no está escrito a mano en el README.*
 
 ```bash
 node scripts/hcb-cli.mjs check dsh-auto-review

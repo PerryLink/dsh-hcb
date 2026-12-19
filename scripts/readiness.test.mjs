@@ -73,7 +73,7 @@ test('checked-in data and runtime provenance hashes are consistent', () => {
   const report = reportFor(['dsh-auto-review@0.15.6'], '0.3.0-rc.3');
   assert.equal(report.sources.hcb.runtime.hosts['0.3.0-rc.3'].sha256, data.runtimeHosts['0.3.0-rc.3'].matrixSha256);
   assert.equal(report.sources.hcb.ref, 'testref');
-  assert.equal(report.sources.hcb.declared.latestHost, '0.2.2-rc.3');
+  assert.equal(report.sources.hcb.declared.latestHost, '0.3.0-rc.4');
   assert.equal(report.sources.pex, undefined);
 });
 
@@ -83,7 +83,6 @@ test('runtime rows drive ready/risk/unknown for 0.3.0-rc.3', () => {
       'dsh-auto-review@0.15.6',
       'dsh-remote@1.6.10',
       'dsh-plugin-catalog@2026.1215.35449',
-      'dsh-plugin-upgrader@1.8.1',
       'missing-package@1.0.0'
     ],
     '0.3.0-rc.3'
@@ -103,22 +102,18 @@ test('runtime rows drive ready/risk/unknown for 0.3.0-rc.3', () => {
   assert.equal(plugins['dsh-plugin-catalog@2026.1215.35449'].status, 'ready');
   assert.ok(codes(plugins['dsh-plugin-catalog@2026.1215.35449']).includes('runtime-pass-install-dump'));
 
-  assert.equal(plugins['dsh-plugin-upgrader@1.8.1'].status, 'risk');
-  assert.equal(plugins['dsh-plugin-upgrader@1.8.1'].evidenceLevel, 'declared');
-  assert.ok(codes(plugins['dsh-plugin-upgrader@1.8.1']).includes('declared-range-excludes-target'));
-
   assert.equal(plugins['missing-package@1.0.0'].status, 'unknown');
   assert.equal(plugins['missing-package@1.0.0'].evidenceLevel, 'none');
   assert.ok(codes(plugins['missing-package@1.0.0']).includes('runtime-no-exact-row'));
   assert.ok(codes(plugins['missing-package@1.0.0']).includes('declared-not-covered'));
 
   assert.deepEqual(report.summary, {
-    plugins: 5,
+    plugins: 4,
     ready: 2,
-    risk: 2,
+    risk: 1,
     unknown: 1,
     runtimeEvidence: 3,
-    declaredEvidence: 1,
+    declaredEvidence: 0,
     pexEvidence: 0,
     noHcbEvidence: 1
   });
@@ -136,18 +131,18 @@ test('the same name@version can pass on rc.2 and fail on rc.3', () => {
 });
 
 test('declared matrix evidence is used only for exact name@version and reviewed hosts', () => {
-  const latest = reportFor(['dsh-auto-review@0.15.3', 'dsh-plugin-guide@0.5.9'], '0.2.2-rc.3');
+  const latest = reportFor(['dsh-auto-review@0.16.2', 'dsh-plugin-guide@0.6.2'], '0.3.0-rc.4');
   for (const plugin of latest.plugins) {
     assert.equal(plugin.status, 'ready');
     assert.equal(plugin.evidenceLevel, 'declared');
     assert.ok(codes(plugin).includes('declared-compatible'));
     assert.ok(codes(plugin).includes('runtime-host-not-covered'));
   }
-  const incompatible = reportFor(['dsh-plugin-guide@0.5.9'], '0.2.1-rc.5');
+  const incompatible = reportFor(['dsh-draw@0.2.37'], '0.2.3-alpha.3');
   assert.equal(incompatible.plugins[0].status, 'risk');
   assert.ok(codes(incompatible.plugins[0]).includes('declared-incompatible'));
 
-  const otherVersion = reportFor(['dsh-auto-review@0.15.6'], '0.2.2-rc.3');
+  const otherVersion = reportFor(['dsh-auto-review@0.15.6'], '0.3.0-rc.4');
   assert.ok(codes(otherVersion.plugins[0]).includes('declared-other-version'));
   // A different matrix version is not inferred as compatible.
   assert.notEqual(otherVersion.plugins[0].status, 'ready');
@@ -155,12 +150,12 @@ test('declared matrix evidence is used only for exact name@version and reviewed 
 });
 
 test('a target host without runtime data still reports unknown/missing evidence', () => {
-  const report = reportFor(['dsh-auto-review@0.15.6', 'dsh-plugin-upgrader@1.8.1'], '9.9.9');
+  const report = reportFor(['dsh-auto-review@0.15.6', 'dsh-plugin-upgrader@1.12.2'], '9.9.9');
   const plugins = bySpec(report);
   assert.equal(plugins['dsh-auto-review@0.15.6'].status, 'unknown');
   assert.ok(codes(plugins['dsh-auto-review@0.15.6']).includes('runtime-host-not-covered'));
-  assert.equal(plugins['dsh-plugin-upgrader@1.8.1'].status, 'risk');
-  assert.ok(codes(plugins['dsh-plugin-upgrader@1.8.1']).includes('declared-range-excludes-target'));
+  assert.equal(plugins['dsh-plugin-upgrader@1.12.2'].status, 'risk');
+  assert.ok(codes(plugins['dsh-plugin-upgrader@1.12.2']).includes('declared-range-excludes-target'));
   assert.equal(report.sources.hcb.runtime.targetHostCovered, false);
   assert.equal(report.sources.hcb.declared.targetHostReviewed, false);
 });

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.16.1 — 2026-12-19
+
+- **Declared-matrix refresh (`latestHost` 0.2.2-rc.3 -> 0.3.0-rc.4).** `npm run collect` on 2026-12-19 advanced 126 of 143 rows to newer npm versions and recomputed compatibility for DSH 0.3.0-rc.4 (no 0.3.0 stable existed). Compat: 123 compatible / 0 incompatible / 20 unknown.
+- **Evidence reset by design.** `collect.mjs` carries `checked`/`tested` evidence only for the exact same package version. Mixing old version evidence onto new versions would be false; the 14 tested rows and 112 of the 129 checked rows changed version and reset. Snapshot evidence is now 126 `declared` / 17 `checked` / 0 `tested` (the 17 checked rows carry `dsh-standards@1.7.0` static reports). Historical evidence for earlier versions remains in `evidence/` and git history and is not relabeled.
+- **New snapshot counts.** ENTRY: 17 recognized / 1 failed (`dsh-session-fork@0.4.0`) / 4 not-run / 121 unknown. FLOW: 0 manual / 6 not-run / 137 unknown. BOOST: 0 measured / 6 not-measured / 137 unknown. Risk: 3 high / 67 medium / 73 unknown. Gate: 1 blocked / 22 review / 120 pilot / 0 production-candidate. `dsh.standards` declarations: 6 (was 21). Coverage: 143/143 rows; 17 checked (1 mainline-default + 16 external). The two rows that were `production-candidate` on 2026-11-15 (`dsh-auto-review`, `dsh-plugin-guide`) moved to newer versions and now sit at `pilot`.
+- **Runtime layer unchanged.** No rc.4 runtime run was performed; the layer remains rc.2/rc.3 (166 rows: 151 pass / 4 pass-install-dump / 11 fail; 1,131 evidence files). `data/runtime/index.json` now records the refreshed `declaredMatrix` reference and the unchanged 7-name overlap (0 rows at the same name@version). The runtime `latestHost` stays 0.3.0-rc.3.
+- **Docs and data.** Five READMEs, `docs/EVIDENCE.md`, `docs/UPGRADE-READINESS.md`, `data/runtime/index.json`, `data/coverage.json`, `data/tracks.json`, `data/capabilities.json` and the runtime test expectation were updated. Hero and demo images are labelled as historical illustrations because they depict the 2026-11-15 snapshot.
+- Version 0.16.1. No preceding npm 0.16.0 publication exists; 0.16.1 is the first npm package after 0.14.0.
+
 ## 0.16.0 — 2026-12-18
 
 - **Offline profile upgrade readiness** (`hcb-upgrade-readiness/1`):

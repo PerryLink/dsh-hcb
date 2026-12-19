@@ -25,7 +25,7 @@
 
 **आधिकारिक:** [GitHub (मुख्य)](https://github.com/PerryLink/dsh-hcb) · [npm](https://www.npmjs.com/package/dsh-hcb) · [Gitee मिरर](https://gitee.com/perrylink/dsh-hcb) · [GitCode मिरर](https://gitcode.com/PerryLink/dsh-hcb)
 
-**नवीनतम घोषित host:** 0.2.2-rc.3 (143-पंक्ति घोषित स्नैपशॉट, 2026-11-15) · **नवीनतम runtime-tested host:** 0.3.0-rc.3 (अलग परत; नीचे देखें)
+**नवीनतम घोषित host:** 0.3.0-rc.4 (143-पंक्ति घोषित स्नैपशॉट, 2026-12-19) · **नवीनतम runtime-tested host:** 0.3.0-rc.3 (अलग परत; नीचे देखें)
 
 ```bash
 npx dsh-hcb check dsh-auto-review
@@ -62,7 +62,7 @@ HCB [dsh-standards](https://github.com/PerryLink/dsh-standards) का मॉड
 
 नियम: **skip, pass नहीं है**; `static` `runtime` नहीं है; **BOOST कोई गेट नहीं है**; कम्पैटिबिलिटी पैकेज लेखक का दावा है, परीक्षण परिणाम नहीं। देखें [docs/TRACKS.md](docs/TRACKS.md)।
 
-## v0.16.0 (schema v0.5) में क्या है
+## v0.16.1 (schema v0.5) में क्या है
 
 | फ़ाइल | अर्थ |
 |---|---|
@@ -97,37 +97,38 @@ HCB [dsh-standards](https://github.com/PerryLink/dsh-standards) का मॉड
 
 v0.5 `declared` और `checked` मशीनरी देता है। `tested` परिभाषित है, लेकिन `audit-entry.mjs` उसे नहीं बनाता; वह स्क्रिप्ट जानबूझकर केवल-स्थिर है। फ़ील्ड अनुबंध, विफलता / blocked अर्थशास्त्र और दोबारा चलाने के सटीक कमांड के लिए देखें [`docs/EVIDENCE.md`](docs/EVIDENCE.md)।
 
-## घोषित कवरेज (2026-11-15, v0.14.0 डेटा)
+## घोषित कवरेज (2026-12-19, v0.16.1 डेटा)
 
-यह खंड **घोषित कम्पैटिबिलिटी मैट्रिक्स** है: 143 पंक्तियाँ, `latestHost=0.2.2-rc.3`। इन पंक्तियों को DSH 0.3.0-rc.2 / 0.3.0-rc.3 के लिए दोबारा ऑडिट **नहीं** किया गया; runtime एविडेंस नीचे अलग डेटासेट में है।
+यह खंड **घोषित कम्पैटिबिलिटी मैट्रिक्स** है: 143 पंक्तियाँ, `latestHost=0.3.0-rc.4`। rc.4 के साथ कम्पैटिबिलिटी हर पैकेज की घोषित `engines.dsh` / DSH peer रेंज से निकाली जाती है; इन पंक्तियों की DSH 0.3.0-rc.4 के लिए runtime समीक्षा **नहीं** हुई है, और runtime एविडेंस नीचे अलग डेटासेट में है। 2026-12-19 के `collect` ने 126 पंक्तियों को नए npm संस्करणों पर रीफ़्रेश किया; चूँकि वह `checked`/`tested` एविडेंस केवल ठीक उसी संस्करण के लिए रखता है, वे पंक्तियाँ `declared` पर लौट गईं। इस स्नैपशॉट पर 0.3.0 stable मौजूद नहीं था। हीरो और डेमो चित्र ऐतिहासिक उदाहरण हैं; इस खंड की संख्याएँ वर्तमान हैं।
 
 - **143 प्लगइन** = पूरा 112-पैकेज dsh-kit परिवार (34 mainline-default + 53 opt-in + 10 catalog-only + 15 domain) + 31 बाहरी
 - **123** `engines.dsh` घोषित करते हैं; **20** `unknown` हैं
-- **21** `dsh.standards` घोषित करते हैं; **122** `not-declared` हैं
-- ENTRY: **14 `runtime` + 127 `recognized` + 2 `failed`** (129 checked + 14 tested), 0 `not-run`, 0 `unknown` — runtime पंक्तियाँ: guide, budget, defend, mask, memento, observe, test-drive, checkpoint-rewind, claude-move, data-quality, doublecheck, session-sync, auto-review, permission-rules (सभी G0–G3, host 0.2.2-rc.3)
-- FLOW: **3 `manual` + 18 `not-run` + 122 `unknown`** — `manual` `runtime` नहीं है; किसी प्लगइन का रनटाइम FLOW दावा नहीं है
-- एविडेंस: **0 `declared`, 129 `checked`, 14 `tested`**। 14 tested पंक्तियों ने host 0.2.2-rc.3 पर असली G0–G3 बूट पास किया; बाकी स्थिर `checked` हैं।
-- चेकर: **143/143 पंक्तियाँ `dsh-standards@1.7.0` पर** (0 पंक्तियाँ अब भी `1.6.10` पर)। v0.10.2 ने उन 95 पंक्तियों को फिर ऑडिट किया जो अब भी `1.6.10` रखती थीं; v0.10.3 ने चार अपडेट हुई पंक्तियों को फिर ऑडिट किया; v0.11.1 ने 12 release रीफ़्रेश फिर ऑडिट किए। ENTRY अब **14 `runtime` + 127 `recognized` + 2 `failed`** है और हर पंक्ति `row.evidence.checker` से लेबल है।
-- जोखिम: 13 high, 66 medium, 64 unknown (पहले 3 / 63 / 77 — अब रीफ़्रेश पंक्तियाँ क्षमताएँ घोषित करती हैं)
-- गेट: 2 `blocked` (`dsh-checkers` और `dsh-session-fork`, दोनों का ENTRY `failed`), 31 `review`, 108 `pilot`, **2 `production-candidate`** (`dsh-auto-review` और `dsh-plugin-guide`: ENTRY runtime + FLOW manual + जोखिम medium)। रीफ़्रेश हुई उच्च-क्षमता पंक्तियों में से नौ `pilot` से `review` पर गईं।
+- **6** `dsh.standards` घोषित करते हैं; **137** `not-declared` हैं
+- ENTRY: **17 `recognized` + 1 `failed` + 4 `not-run` + 121 `unknown`** (17 checked + 126 declared); इस स्नैपशॉट में कोई `runtime` पंक्ति नहीं
+- FLOW: **0 `manual` + 6 `not-run` + 137 `unknown`** — `manual` `runtime` नहीं है; किसी प्लगइन का रनटाइम FLOW दावा नहीं है
+- BOOST: **0 `measured` + 6 `not-measured` + 137 `unknown`**
+- एविडेंस: **126 `declared`, 17 `checked`, 0 `tested`**। 126 पंक्तियाँ संस्करण बदलने के कारण रीसेट हुईं; पुराने संस्करणों की `checked`/`tested` रिपोर्टें git इतिहास और `evidence/` में बनी हुई हैं।
+- चेकर: **17/143 पंक्तियों** पर `dsh-standards@1.7.0` की स्थिर रिपोर्ट है; 126 पंक्तियाँ `declared` हैं जिनकी कोई संग्रहीत रिपोर्ट नहीं। "checked" का अर्थ केवल स्थिर tarball जाँच है।
+- जोखिम: 3 high, 67 medium, 73 unknown
+- गेट: 1 `blocked` (`dsh-session-fork@0.4.0`, ENTRY `failed`), 22 `review`, 120 `pilot`, 0 `production-candidate`। 2026-11-15 पर जो दो पंक्तियाँ `production-candidate` थीं (`dsh-auto-review` और `dsh-plugin-guide`) वे नए संस्करणों पर गईं और अब `pilot` में हैं।
 
 > लगभग शून्य `dsh.standards` अपनाव अपने आप में एक निष्कर्ष है। गेट एक **कम्पैटिबिलिटी/जोखिम ह्यूरिस्टिक** है, गुणवत्ता ग्रेड नहीं।
 
-## मानक roster के मुकाबले कवरेज (2026-11-15)
+## मानक roster के मुकाबले कवरेज (2026-12-19)
 
 HCB को मानक `dsh-kit` परिवार roster (112 पैकेज) के मुकाबले मापा जाता है, किसी तदर्थ सूची के मुकाबले नहीं:
 
 | समूह | कुल | HCB से कवर | Checked | गायब | घोषित tracks | घोषित compat |
 |---|---:|---:|---:|---:|---:|---:|
-| mainline-default | 34 | 34 | 34 | 0 | 21 | 34 |
-| mainline-opt-in | 53 | 53 | 53 | 0 | 0 | 53 |
-| catalog-only | 10 | 10 | 10 | 0 | 0 | 10 |
-| domain | 15 | 15 | 15 | 0 | 0 | 15 |
-| external | 31 | 31 | 31 | 0 | 0 | 11 |
+| mainline-default | 34 | 34 | 1 | 0 | 6 | 34 |
+| mainline-opt-in | 53 | 53 | 0 | 0 | 0 | 53 |
+| catalog-only | 10 | 10 | 0 | 0 | 0 | 10 |
+| domain | 15 | 15 | 0 | 0 | 0 | 15 |
+| external | 31 | 31 | 16 | 0 | 0 | 11 |
 
-**112 / 112 परिवार पैकेज (100%) कवर और `checked` हैं**, और **सभी 31 बाहरी प्लगइन** भी। कवरेज पूरा है, पर **एविडेंस की गहराई नहीं**: केवल 21 प्लगइन tracks घोषित करते हैं, और 14 का ENTRY runtime है। v0.6.0 ने पूरे mainline-default सेट के लिए स्थिर `checked` पाइपलाइन जोड़ी (34/34); v0.7.0 ने mainline-opt-in शुरू किया (19/53); v0.8.0 ने सभी 53 opt-in पंक्तियाँ पूरी कीं और पहली 2 catalog-only पंक्तियाँ जोड़ीं (कुल 96 checked); v0.8.2 ने तीन बदली पैकेज संस्करणों को रीफ़्रेश किया, `checked` को 96 पर रखा, और 16-ID चेकर 1.7.0 के साथ `dsh-permission-rules` को फिर ऑडिट किया (`recognized` बहाल)। v0.9.0 ने आख़िरी 8 catalog-only और सभी 15 domain पंक्तियों को `dsh-standards@1.7.0` से ऑडिट किया (23 नई; 96 -> 119 checked) और परिवार को 112/112 `checked` पर बंद किया। **v0.10.0 ने आख़िरी 24 बाहरी `declared` पंक्तियों को `dsh-standards@1.7.0` से ऑडिट किया (119 -> 143 checked): 23 `recognized`, 1 `failed` (`dsh-session-fork@0.4.0`, प्रकाशित tarball में उसका घोषित `lib/index.js` नहीं है)।** **v0.10.2 ने उन 95 पंक्तियों को `dsh-standards@1.7.0` से फिर ऑडिट किया जो अब भी `1.6.10` पर थीं (0 ENTRY/gate बदलाव; 143 पंक्तियाँ अब 1.7.0 दर्ज करती हैं), और 1.7.0 डिफ़ॉल्ट चेकर बना।** **v0.10.3 ने चार नए release अपनाए — `dsh-lsp-actions@0.5.21`, `dsh-doublecheck@0.9.32`, `dsh-memento@0.5.31`, `dsh-session-sync@0.3.2` — चारों को `1.7.0` से फिर ऑडिट किया (सभी `recognized`, 13/14 जाँचें, 0 blocking) और उनकी नई `dsh.standards` घोषणाएँ दर्ज कीं (घोषित tracks 5 -> 9; gate विभाजन अपरिवर्तित)।** **v0.11.1 ने 12 नए release अपनाए — `dsh-research-report@0.4.2`, `dsh-local-ai@0.2.27`, `dsh-industry-research@0.3.26`, `dsh-checkpoint-rewind@0.6.35`, `dsh-defend@0.3.28`, `dsh-claude-move@0.4.20`, `dsh-budget@0.4.26`, `dsh-data-quality@0.3.27`, `dsh-mask@0.2.25`, `dsh-fund-research@0.5.4`, `dsh-observe@0.2.28`, `dsh-test-drive@0.3.26` — बारहों को `1.7.0` से फिर ऑडिट किया (सभी `recognized`, 13/14 जाँचें, 0 blocking), 52 नई क्षमता प्रविष्टियाँ और 12 नई `dsh.standards` घोषणाएँ दर्ज कीं (घोषित tracks 9 -> 21)।** 143 घोषित पंक्तियों की runtime समीक्षा बाकी है; नीचे दी गई अलग runtime-tested परत पहला runtime एविडेंस सेट है।
+**सभी 143 पंक्तियाँ कवर हैं** (परिवार 112/112 + 31 बाहरी); 17 `checked` (1 mainline-default + 16 external) और 126 `declared` हैं। कवरेज पूरा है, पर **एविडेंस की गहराई कम है**: केवल 6 प्लगइन tracks घोषित करते हैं और इस घोषित परत में कोई ENTRY runtime पंक्ति नहीं है। v0.6–v0.11.1 का ऑडिट इतिहास `CHANGELOG.md` में है; पुराने स्नैपशॉट और उनका एविडेंस git इतिहास में रहते हैं।
 
-पुनरुत्पादन के लिए `npm run coverage` चलाएँ; मैट्रिक्स से निकला आउटपुट ही आधिकारिक है (कमिट किया गया `data/coverage.json` ऐतिहासिक स्नैपशॉट है)।
+पुनरुत्पादन के लिए `npm run coverage` चलाएँ; मैट्रिक्स से निकला आउटपुट आधिकारिक है (कमिट किया गया `data/coverage.json` इस स्नैपशॉट के लिए फिर से बनाया गया है)।
 
 ## Runtime-tested परत (2026-12-17)
 
@@ -139,13 +140,13 @@ HCB को मानक `dsh-kit` परिवार roster (112 पैकेज
 | 0.3.0-rc.3 | 83 (76 / 7) | 75 | 2 | 0 | 6 | 564 फ़ाइलें / 4,823,233 B | 2026-12-17 |
 | **कुल** | **166 (152 / 14)** | **151** | **4** | **0** | **11** | **1,131 फ़ाइलें / 9,673,105 B** | |
 
-- **नवीनतम runtime-tested host: 0.3.0-rc.3** (`data/runtime/index.json#latestHost`)। घोषित मैट्रिक्स का `latestHost` **0.2.2-rc.3** ही है; दोनों परतें मिलाई नहीं जातीं।
+- **नवीनतम runtime-tested host: 0.3.0-rc.3** (`data/runtime/index.json#latestHost`)। घोषित मैट्रिक्स का `latestHost` 2026-12-19 रीफ़्रेश के बाद **0.3.0-rc.4** है; दोनों परतें मिलाई नहीं जातीं।
 - **rc.3 पुनरावृत्ति:** वही 83-पंक्ति सूची; 30 आधिकारिक `@deepseek-ai/*` पंक्तियाँ और tencent-meeting build-gate नियंत्रण `0.3.0-rc.3` पर दोबारा पिन किए गए (कुल 31 specs)। समुदाय और PerryLink/HCB पंक्तियाँ 2026-12-15 के संस्करणों पर रहीं; bare-name नियंत्रण bare रहे। कमांड व स्रोत `data/runtime/0.3.0-rc.3/provenance.json` में है। रन विंडो 2026-12-17 04:42:12–04:48:58 UTC (6m34s; bootstrap 32.1s), Node v24.22.3 / npm 11.19.1 / pnpm 12.21.0 / WSL2 Linux x64; host runtime अस्थायी Linux-native npm प्रति `@deepseek-ai/dsh@0.3.0-rc.3` थी।
 - **rc.3 विफलताएँ (6):** `community-remote` (`dsh-remote@1.6.10` का `engines.dsh` rc.3 नहीं मानता), `control-remote-unpinned` (bare नाम 1.6.11 पर हल हुआ और अस्वीकार), `control-tencent-meeting-build-gate` (build approval gate अब भी `@tencentcloud/tmeet@1.1.3` रोकता है), `official-cua-mcp` (वही gate 3 पैकेज रोकता है), `community-agent-compare` (4.0.0 केवल rc.2 तक घोषित), `community-ops` (0.5.8 केवल rc.2 तक घोषित)। **0 boot विफलता/timeout**; 2 पंक्तियाँ डिज़ाइन से `pass-install-dump` हैं (गैर-bundle `dsh-plugin-catalog` और `dsh-hcb`)।
 - **rc.2 की तुलना में 5 स्थिति बदलाव:** `community-remote`, `community-agent-compare`, `community-ops` pass -> fail; `control-union-search-unpinned` (0.41.81 हल) और `control-cost-meter-unpinned` (1.9.117 हल) fail -> pass — यह release-age विंडो का बदलाव है, plugin का फ़िक्स नहीं।
 - **rc.2 विफलताएँ (5):** `official-cua-mcp` और 4 नियंत्रण (remote, tencent-meeting, union-search, cost-meter)।
 - **rc.3 डिफ़ॉल्ट:** 0.3.0-rc.3 से CUA डिफ़ॉल्ट रूप से चालू है और Chat preset web search/fetch तक सीमित है। यह रन केवल install + dump-config + web boot करता है: 75 boot-योग्य पंक्तियाँ पास हुईं; `dsh-cua-mcp` खुद install पर बंद है, इसलिए CUA सुविधा पर निष्कर्ष नहीं निकाला गया, और Chat का इंटरैक्टिव परीक्षण नहीं हुआ।
-- **कवरेज सीमा (143 पंक्तियाँ परीक्षित नहीं):** घोषित मैट्रिक्स में 0.2.2-rc.3 पर 143 पंक्तियाँ हैं; runtime परत प्रति host 83 package versions कवर करती है। केवल 7 नाम साझा हैं और **एक भी समान `name@version` नहीं** (`declaredMatrix.runtimeOverlap`)। 143 घोषित पंक्तियों को 0.3.0-rc.2/rc.3 के लिए दोबारा ऑडिट **नहीं** किया गया, इसलिए उन सबके runtime-tested होने का दावा नहीं है। घोषित मैट्रिक्स की 14 `tested` पंक्तियाँ 0.2.2-rc.3 पर दूसरी G0–G3 परत हैं।
+- **कवरेज सीमा (143 पंक्तियाँ परीक्षित नहीं):** घोषित मैट्रिक्स में 0.3.0-rc.4 पर 143 पंक्तियाँ हैं; runtime परत प्रति host 83 package versions कवर करती है। केवल 7 नाम साझा हैं और **एक भी समान `name@version` नहीं** (`declaredMatrix.runtimeOverlap`)। 143 घोषित पंक्तियों को 0.3.0-rc.2/rc.3/rc.4 के लिए runtime में दोबारा ऑडिट **नहीं** किया गया, इसलिए उन सबके runtime-tested होने का दावा नहीं है। घोषित मैट्रिक्स अब 0 `tested` पंक्तियाँ दर्ज करता है (ऐतिहासिक 14 पंक्तियाँ 0.2.2-rc.3 पर थीं और git इतिहास में हैं)।
 - **pass का अर्थ:** install + layer composition + module resolution + Loader tree का पूरा माउंट `dsh web:` startup लाइन तक (`web` template)। यह सुविधाएँ, credentials, असली SaaS, model calls, UI interaction, Windows/CUA/voice/desktop या headless/acp/sdk templates परीक्षित नहीं करता।
 - **Provenance और सत्यापन:** हर host फ़ोल्डर में `provenance.json` और प्रति-फ़ाइल hashes हैं; `npm run verify:runtime` पूरी परत दोबारा जाँचता है और सूचकांक सत्यापित करता है। विवरण [`docs/EVIDENCE.md`](docs/EVIDENCE.md) §11 में।
 
@@ -162,13 +163,13 @@ node scripts/hcb-cli.mjs readiness plugins.json --target-host 0.3.0-rc.3 --forma
 - **risk** — नकारात्मक संकेत: runtime fail/partial, समीक्षित declared-incompatible पंक्ति, घोषित `engines.dsh` रेंज जो लक्ष्य host को बाहर करती है, या PEX रिकॉर्ड `deprecated`/`yanked`।
 - **unknown** — लक्ष्य host के लिए सटीक प्रमाण नहीं (यह असफलता का निर्णय नहीं है)।
 
-सूची के रूप में सादा टेक्स्ट `name@version`, JSON array, `{"plugins":[...]}` या `{"dependencies":{"name":"version"}}` स्वीकार्य हैं। रिपोर्ट निश्चित (deterministic) है, नेटवर्क/मॉडल नहीं; `--pex` वैकल्पिक रूप से PEX रिकॉर्ड जोड़ता है। runtime प्रमाण WSL2/Linux x64, `web` टेम्पलेट, install + dump-config + web boot तक सीमित है; Windows/macOS का अभाव है। घोषित मैट्रिक्स (143 पंक्तियाँ, `latestHost=0.2.2-rc.3`) को 0.3.0-rc.2/rc.3 के लिए पुनः समीक्षित नहीं किया गया। बाहरी live मुद्दे (जैसे upstream [deepseek-ai/deepseek-harness#15866](https://github.com/deepseek-ai/deepseek-harness/discussions/15866)) बाहरी तथ्य हैं, HCB पंक्तियाँ नहीं। किसी बाहरी profile (या "10 external profiles") का सत्यापन नहीं किया गया। **यह सुरक्षा प्रमाणन या आधिकारिक DeepSeek निष्कर्ष नहीं है।** पूर्ण अनुबंध: [`docs/UPGRADE-READINESS.md`](docs/UPGRADE-READINESS.md)।
+सूची के रूप में सादा टेक्स्ट `name@version`, JSON array, `{"plugins":[...]}` या `{"dependencies":{"name":"version"}}` स्वीकार्य हैं। रिपोर्ट निश्चित (deterministic) है, नेटवर्क/मॉडल नहीं; `--pex` वैकल्पिक रूप से PEX रिकॉर्ड जोड़ता है। runtime प्रमाण WSL2/Linux x64, `web` टेम्पलेट, install + dump-config + web boot तक सीमित है; Windows/macOS का अभाव है। घोषित मैट्रिक्स (143 पंक्तियाँ, `latestHost=0.3.0-rc.4`, 2026-12-19) को 0.3.0-rc.2/rc.3/rc.4 के लिए runtime में पुनः समीक्षित नहीं किया गया। बाहरी live मुद्दे (जैसे upstream [deepseek-ai/deepseek-harness#15866](https://github.com/deepseek-ai/deepseek-harness/discussions/15866)) बाहरी तथ्य हैं, HCB पंक्तियाँ नहीं। किसी बाहरी profile (या "10 external profiles") का सत्यापन नहीं किया गया। **यह सुरक्षा प्रमाणन या आधिकारिक DeepSeek निष्कर्ष नहीं है।** पूर्ण अनुबंध: [`docs/UPGRADE-READINESS.md`](docs/UPGRADE-READINESS.md)।
 
 ## CLI
 
-![dsh-hcb: रिपॉज़िटरी में शामिल CLI का असली रन — dsh-auto-review पंक्ति declared-compatible, ENTRY=runtime FLOW=manual, tested एविडेंस और production-candidate gate पर पहुँचती है; फिर coverage 143-पंक्ति मैट्रिक्स को roster समूह के अनुसार छापता है](docs/assets/dsh-hcb-demo.gif)
+![dsh-hcb: ऐतिहासिक CLI रन — dsh-auto-review का check आउटपुट और roster समूह के अनुसार 143-पंक्ति मैट्रिक्स का coverage](docs/assets/dsh-hcb-demo.gif)
 
-*एनिमेटेड: कमिट की गई मैट्रिक्स पर रिपॉज़िटरी के स्क्रिप्ट्स का असली आउटपुट (`node scripts/hcb-cli.mjs check dsh-auto-review`, फिर `node scripts/coverage.mjs`; 2026-11-21 को दोबारा चलाया गया, बिना नेटवर्क)। हर संख्या स्क्रिप्ट्स द्वारा `data/matrix.json` से पढ़ी जाती है, README में हाथ से नहीं लिखी जाती।*
+*ऐतिहासिक कैप्चर (2026-11-21): उस समय की कमिट मैट्रिक्स पर रिपॉज़िटरी के स्क्रिप्ट्स का असली आउटपुट (`node scripts/hcb-cli.mjs check dsh-auto-review`, फिर `node scripts/coverage.mjs`; बिना नेटवर्क)। 2026-12-19 के रीफ़्रेश के बाद वर्तमान आउटपुट अलग है; हर संख्या स्क्रिप्ट्स द्वारा `data/matrix.json` से पढ़ी जाती है, README में हाथ से नहीं लिखी जाती।*
 
 ```bash
 node scripts/hcb-cli.mjs check dsh-auto-review

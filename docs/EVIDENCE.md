@@ -311,11 +311,12 @@ or non-web templates. A `fail`/`partial` row is evidence about that exact
 run, not a permanent verdict.
 
 **Coverage boundary.** The runtime layer is a separate set of package versions.
-Of the 143 declared rows at `latestHost=0.2.2-rc.3`, only 7 names appear in the
+Of the 143 declared rows at `latestHost=0.3.0-rc.4`, only 7 names appear in the
 runtime layer and none at the same name@version. Therefore the declared matrix
-is **not** runtime-tested by these runs. Its `latestHost` stays 0.2.2-rc.3; the
-runtime index's `latestHost` is 0.3.0-rc.3. The index records this overlap
-explicitly under `declaredMatrix.runtimeOverlap`.
+is **not** runtime-tested by these runs. Its `latestHost` is 0.3.0-rc.4 (the
+2026-12-19 refresh); the runtime index's `latestHost` is 0.3.0-rc.3. A newer
+declared host does not turn the rc.2/rc.3 runs into rc.4 evidence. The index
+records this overlap explicitly under `declaredMatrix.runtimeOverlap`.
 
 **Verify and import.**
 

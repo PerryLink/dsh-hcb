@@ -1,6 +1,6 @@
 {
   "schema": "hcb-runtime-index/1",
-  "generatedAt": "2026-12-17T04:50:30.104Z",
+  "generatedAt": "2026-12-19T03:21:54.794Z",
   "latestHost": "0.3.0-rc.3",
   "hosts": {
     "0.3.0-rc.3": {
@@ -2425,12 +2425,12 @@
   "declaredMatrix": {
     "path": "data/matrix.json",
     "schemaVersion": "0.5",
-    "latestHost": "0.2.2-rc.3",
+    "latestHost": "0.3.0-rc.4",
     "rows": 143,
     "evidence": {
-      "declared": 0,
-      "checked": 129,
-      "tested": 14
+      "declared": 126,
+      "checked": 17,
+      "tested": 0
     },
     "note": "Declared-compatibility snapshot. It is not re-reviewed for the 0.3.0-rc.* runtime hosts and is not runtime-tested evidence.",
     "runtimeOverlap": {

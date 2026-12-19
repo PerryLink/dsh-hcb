@@ -1,6 +1,83 @@
 {
-  "generatedAt": "2026-11-14T08:25:14.752Z",
+  "generatedAt": "2026-12-19T03:16:35.915Z",
   "hosts": [
+    {
+      "tag": "dsh-v0.3.0-rc.4",
+      "version": "0.3.0-rc.4",
+      "publishedAt": "2026-12-17T11:51:53Z",
+      "prerelease": true,
+      "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.4"
+    },
+    {
+      "tag": "dsh-v0.3.0-rc.3",
+      "version": "0.3.0-rc.3",
+      "publishedAt": "2026-12-16T08:22:41Z",
+      "prerelease": true,
+      "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.3"
+    },
+    {
+      "tag": "dsh-v0.3.0-rc.2",
+      "version": "0.3.0-rc.2",
+      "publishedAt": "2026-12-14T08:36:36Z",
+      "prerelease": true,
+      "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.2"
+    },
+    {
+      "tag": "dsh-v0.3.0-rc.1",
+      "version": "0.3.0-rc.1",
+      "publishedAt": "2026-12-12T12:06:13Z",
+      "prerelease": true,
+      "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.1"
+    },
+    {
+      "tag": "dsh-v0.3.0-alpha.1",
+      "version": "0.3.0-alpha.1",
+      "publishedAt": "2026-12-11T13:42:33Z",
+      "prerelease": true,
+      "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-alpha.1"
+    },
+    {
+      "tag": "dsh-v0.2.3-alpha.4",
+      "version": "0.2.3-alpha.4",
+      "publishedAt": "2026-12-05T14:16:33Z",
+      "prerelease": true,
+      "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.4"
+    },
+    {
+      "tag": "dsh-v0.2.3-alpha.3",
+      "version": "0.2.3-alpha.3",
+      "publishedAt": "2026-11-28T12:36:49Z",
+      "prerelease": true,
+      "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.3"
+    },
+    {
+      "tag": "dsh-v0.2.3-alpha.2",
+      "version": "0.2.3-alpha.2",
+      "publishedAt": "2026-11-22T11:00:39Z",
+      "prerelease": true,
+      "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.2"
+    },
+    {
+      "tag": "dsh-v0.2.3-alpha.1",
+      "version": "0.2.3-alpha.1",
+      "publishedAt": "2026-11-22T03:19:36Z",
+      "prerelease": true,
+      "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.1"
+    },
+    {
+      "tag": "dsh-v0.2.2-rc.5",
+      "version": "0.2.2-rc.5",
+      "publishedAt": "2026-11-18T12:51:39Z",
+      "prerelease": true,
+      "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.2-rc.5"
+    },
+    {
+      "tag": "dsh-v0.2.2-rc.4",
+      "version": "0.2.2-rc.4",
+      "publishedAt": "2026-11-17T17:53:41Z",
+      "prerelease": true,
+      "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.2-rc.4"
+    },
     {
       "tag": "dsh-v0.2.2-rc.3",
       "version": "0.2.2-rc.3",

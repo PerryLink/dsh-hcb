@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-11-14T08:28:08.967Z",
+  "generatedAt": "2026-12-19T03:22:15.778Z",
   "matrix": 143,
   "roster": 143,
   "groups": {
     "mainline-default": {
       "total": 34,
       "covered": 34,
-      "declaredTracks": 3,
+      "declaredTracks": 6,
       "compatDeclared": 34,
       "gate": {
-        "pilot": 32,
-        "review": 2
+        "pilot": 31,
+        "review": 3
       },
       "missing": []
     },
@@ -50,8 +50,9 @@
       "declaredTracks": 0,
       "compatDeclared": 11,
       "gate": {
-        "review": 20,
-        "pilot": 11
+        "review": 19,
+        "pilot": 11,
+        "blocked": 1
       },
       "missing": []
     }

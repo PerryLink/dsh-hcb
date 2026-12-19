@@ -1,7 +1,7 @@
 # Upgrade readiness (`hcb-upgrade-readiness/1`)
 
-> Date of this contract: 2026-12-18. It describes the checked-in snapshot:
-> declared matrix 143 rows at `latestHost=0.2.2-rc.3` (2026-11-15) and the
+> Date of this contract: 2026-12-19. It describes the checked-in snapshot:
+> declared matrix 143 rows at `latestHost=0.3.0-rc.4` (2026-12-19) and the
 > separate runtime-tested layer for `0.3.0-rc.2` (2026-12-15) and
 > `0.3.0-rc.3` (2026-12-17), 83 rows per host.
 
@@ -101,7 +101,7 @@ The two HCB datasets are never merged or relabelled:
    Evidence carries the host matrix URL at `--source-ref`, its SHA-256, the row
    id/status, install/dump/boot states and, for a failure, the failing stage and
    a clipped message.
-2. **Declared matrix** — `data/matrix.json` (143 rows, `latestHost=0.2.2-rc.3`).
+2. **Declared matrix** — `data/matrix.json` (143 rows, `latestHost=0.3.0-rc.4`).
    Exact row and reviewed host status are used when the host appears in
    `row.hosts`. When the target host was never reviewed for that row, the
    report says so and evaluates the declared `engines.dsh` range only as an
@@ -131,8 +131,8 @@ JSON (`schema: "hcb-upgrade-readiness/1"`):
     "hcb": {
       "repository": "https://github.com/PerryLink/dsh-hcb",
       "ref": "main",
-      "packageVersion": "0.16.0",
-      "declared": { "path": "data/matrix.json", "url": "...", "sha256": "...", "rows": 143, "latestHost": "0.2.2-rc.3", "...": "..." },
+      "packageVersion": "0.16.1",
+      "declared": { "path": "data/matrix.json", "url": "...", "sha256": "...", "rows": 143, "latestHost": "0.3.0-rc.4", "...": "..." },
       "runtime": { "path": "data/runtime/index.json", "sha256": "...", "latestHost": "0.3.0-rc.3", "hosts": { "0.3.0-rc.3": { "...": "..." } } }
     },
     "pex": { "path": "...", "sha256": "...", "records": 163 }
@@ -181,8 +181,8 @@ platform/OS/template of each run.
   External live reports such as upstream discussion
   [deepseek-ai/deepseek-harness#15866](https://github.com/deepseek-ai/deepseek-harness/discussions/15866)
   (Windows sandbox) are external facts, not HCB rows and not evaluated here.
-- **The declared matrix is a 2026-11-15 snapshot** at `0.2.2-rc.3`, with 143
-  rows. It was not re-reviewed for `0.3.0-rc.2`/`0.3.0-rc.3`; only 7 names
+- **The declared matrix is a 2026-12-19 snapshot** at `0.3.0-rc.4`, with 143
+  rows. It was not re-reviewed in runtime for `0.3.0-rc.2`/`rc.3`/`rc.4`; only 7 names
   overlap the runtime layer and none at the same `name@version`.
 - **PEX adoption is optional and offline.** No external consumer, profile or
   "10 external profiles" validation has been performed; that remains

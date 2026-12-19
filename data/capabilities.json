@@ -1,23 +1,22 @@
 {
-  "generatedAt": "2026-11-15T11:50:27.650Z",
+  "generatedAt": "2026-12-19T03:16:35.915Z",
   "summary": {
     "risk": {
       "low": 0,
-      "medium": 66,
-      "high": 12,
-      "unknown": 65
+      "medium": 67,
+      "high": 3,
+      "unknown": 73
     },
     "capabilities": {
-      "tools:register": 72,
-      "network:egress": 12,
-      "fs:read": 11,
-      "sessions:write": 11,
-      "fs:write": 9,
-      "subprocess": 6,
+      "tools:register": 64,
+      "network:egress": 7,
       "sessions:read": 5,
-      "system-prompt:write": 5,
-      "network:ingress": 1,
-      "llm:adapter": 1
+      "sessions:write": 5,
+      "fs:read": 5,
+      "subprocess": 3,
+      "system-prompt:write": 2,
+      "fs:write": 1,
+      "network:ingress": 1
     }
   }
 }

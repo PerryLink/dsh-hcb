@@ -306,7 +306,7 @@ test('checked-in runtime data verifies for rc.2 and rc.3', () => {
   assert.equal(index.summary.statusCounts.pass, 151);
   assert.equal(index.summary.statusCounts.fail, 11);
   assert.equal(index.declaredMatrix.rows, 143);
-  assert.equal(index.declaredMatrix.latestHost, '0.2.2-rc.3');
+  assert.equal(index.declaredMatrix.latestHost, '0.3.0-rc.4');
   assert.equal(index.declaredMatrix.runtimeOverlap.namesInDeclaredMatrix, 7);
   assert.equal(index.declaredMatrix.runtimeOverlap.sameNameAndVersionRows, 0);
 });

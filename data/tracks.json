@@ -1,35 +1,35 @@
 {
-  "generatedAt": "2026-11-15T12:29:34.968Z",
-  "declared": 21,
+  "generatedAt": "2026-12-19T03:16:35.915Z",
+  "declared": 6,
   "entry": {
-    "runtime": 7,
-    "recognized": 134,
+    "runtime": 0,
+    "recognized": 17,
     "static": 0,
     "blocked": 0,
-    "failed": 2,
-    "not-run": 0,
+    "failed": 1,
+    "not-run": 4,
     "stale": 0,
-    "unknown": 0
+    "unknown": 121
   },
   "flow": {
     "runtime": 0,
-    "manual": 3,
-    "not-run": 18,
+    "manual": 0,
+    "not-run": 6,
     "failed": 0,
     "stale": 0,
-    "unknown": 122
+    "unknown": 137
   },
   "boost": {
     "measured": 0,
-    "not-measured": 21,
+    "not-measured": 6,
     "failed": 0,
     "stale": 0,
-    "unknown": 122
+    "unknown": 137
   },
   "gate": {
-    "blocked": 2,
-    "review": 31,
-    "pilot": 109,
-    "production-candidate": 1
+    "blocked": 1,
+    "review": 22,
+    "pilot": 120,
+    "production-candidate": 0
   }
 }
