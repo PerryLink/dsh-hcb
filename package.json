@@ -1,6 +1,14 @@
 {
   "name": "dsh-hcb",
   "version": "0.16.1",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PerryLink/dsh-hcb.git"
+  },
+  "homepage": "https://github.com/PerryLink/dsh-hcb#readme",
+  "bugs": {
+    "url": "https://github.com/PerryLink/dsh-hcb/issues"
+  },
   "type": "module",
   "scripts": {
     "collect": "node scripts/collect.mjs",
