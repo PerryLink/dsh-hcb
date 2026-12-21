@@ -62,7 +62,7 @@ HCB 沿用 [dsh-standards](https://github.com/PerryLink/dsh-standards) 的模型
 
 规则：**跳过不是通过**；`static` 不是 `runtime`；**BOOST 不是闸门**；兼容性是包作者的声明，不是测试结果。见 [docs/TRACKS.md](docs/TRACKS.md)。
 
-## v0.16.1（schema v0.5）里有什么
+## v0.16.2（schema v0.5）里有什么
 
 | 文件 | 含义 |
 |---|---|
@@ -100,7 +100,7 @@ HCB 沿用 [dsh-standards](https://github.com/PerryLink/dsh-standards) 的模型
 
 v0.5 交付的是 `declared` 与 `checked` 机制。`tested` 已定义，但不是由 `audit-entry.mjs` 产出的；那个脚本刻意只做静态检查。字段契约、失败 / blocked 语义以及精确的复跑命令见 [`docs/EVIDENCE.md`](docs/EVIDENCE.md)。
 
-## 声明覆盖（2026-12-19，v0.16.1 数据）
+## 声明覆盖（2026-12-19，v0.16.2 数据）
 
 本节是**声明兼容矩阵**：143 行，`latestHost=0.3.0-rc.4`。与 rc.4 的兼容性按每个包声明的 `engines.dsh` / DSH peer 范围计算；这些行**没有**针对 DSH 0.3.0-rc.4 做运行时复核，运行时证据在下方独立的数据层中。2026-12-19 的 `collect` 将 126 行刷新到更新的 npm 版本；由于它只对完全相同的版本保留 `checked`/`tested` 证据，这些行重置为 `declared`。本快照时没有 0.3.0 stable。配图与演示图为历史插图；本节数字为当前值。
 

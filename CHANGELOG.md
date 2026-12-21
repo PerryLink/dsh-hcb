@@ -1,5 +1,10 @@
 # Changelog
 
+
+## 0.16.2 — 2026-12-21
+
+- Maintenance release: sync the latest repository state, metadata and documentation.
+
 ## 0.16.1 — 2026-12-19
 
 - **Declared-matrix refresh (`latestHost` 0.2.2-rc.3 -> 0.3.0-rc.4).** `npm run collect` on 2026-12-19 advanced 126 of 143 rows to newer npm versions and recomputed compatibility for DSH 0.3.0-rc.4 (no 0.3.0 stable existed). Compat: 123 compatible / 0 incompatible / 20 unknown.

@@ -63,7 +63,7 @@ Rules: **a skip is not a pass**; `static` is not `runtime`; **BOOST is not a gat
 
 *Structure: collect → audit → gate; `data/matrix.json` is the source, `row.evidence.checker` labels every audit, and declared/checked/tested are the three evidence levels — a skip is not a pass and static is not runtime. The token labels inside the diagram are the real file, script and track names, so the same picture serves all five languages.*
 
-## What is in v0.16.1 (schema v0.5)
+## What is in v0.16.2 (schema v0.5)
 
 | File | Meaning |
 |---|---|
@@ -104,7 +104,7 @@ not produced by `audit-entry.mjs`; the script is intentionally static-only.
 See [`docs/EVIDENCE.md`](docs/EVIDENCE.md) for the field contract, failure /
 blocked semantics, and the exact re-run commands.
 
-## Declared coverage (2026-12-19, v0.16.1 data)
+## Declared coverage (2026-12-19, v0.16.2 data)
 
 This section is the **declared compatibility matrix**: 143 rows at
 `latestHost=0.3.0-rc.4`. Compatibility with rc.4 is computed from each package's
