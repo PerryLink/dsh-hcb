@@ -66,7 +66,7 @@ HCB sigue el modelo de [dsh-standards](https://github.com/PerryLink/dsh-standard
 
 Reglas: **un skip no es un pass**; `static` no es `runtime`; **BOOST no es una compuerta**; la compatibilidad es una afirmación del autor del paquete, no un resultado de test. Ver [docs/TRACKS.md](docs/TRACKS.md).
 
-## Qué hay en v0.16.2 (schema v0.5)
+## Qué hay en v0.16.3 (schema v0.5)
 
 | Archivo | Significado |
 |---|---|
@@ -101,7 +101,7 @@ Reglas: **un skip no es un pass**; `static` no es `runtime`; **BOOST no es una c
 
 v0.5 entrega la maquinaria de `declared` y `checked`. `tested` está definido pero no lo produce `audit-entry.mjs`; el script es intencionadamente solo estático. Ver [`docs/EVIDENCE.md`](docs/EVIDENCE.md) para el contrato de campos, la semántica de fallo / blocked y los comandos exactos de re-ejecución.
 
-## Cobertura declarada (2026-12-19, datos v0.16.2)
+## Cobertura declarada (2026-12-19, datos v0.16.3)
 
 Esta sección es la **matriz de compatibilidad declarada**: 143 filas con `latestHost=0.3.0-rc.4`. La compatibilidad con rc.4 se calcula a partir del rango `engines.dsh` / peer de DSH declarado por cada paquete; las filas **no** se revisaron en runtime para DSH 0.3.0-rc.4, y la evidencia runtime es un conjunto de datos separado abajo. El `collect` del 2026-12-19 actualizó 126 filas a versiones npm más nuevas; como solo conserva evidencia `checked`/`tested` para la misma versión exacta, esas filas volvieron a `declared`. En esta instantánea no existía 0.3.0 stable. Las imágenes son ilustraciones históricas; los números de esta sección son actuales.
 
