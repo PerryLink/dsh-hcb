@@ -50,6 +50,10 @@ HCB इनका उत्तर पैकेज मेटाडेटा (`engi
 
 *संरचना: एकत्र → ऑडिट → गेट; `data/matrix.json` स्रोत है, `row.evidence.checker` हर ऑडिट को लेबल करता है, और declared/checked/tested तीन एविडेंस स्तर हैं — skip, pass नहीं है और static, runtime नहीं है। डायग्राम के अंदर के लेबल असली फ़ाइल, स्क्रिप्ट और track नाम हैं, इसलिए एक ही चित्र पाँचों भाषाओं के लिए काम आता है।*
 
+<!-- automd:npm-downloads -->
+> npm कुल डाउनलोड: **5,387** (2026-11-14 से 2026-12-21, [आधिकारिक API](https://api.npmjs.org/downloads/point/2026-11-14:2026-12-21/dsh-hcb); npm आधिकारिक गणना, CI/मिरर/बॉट सहित)
+<!-- /automd:npm-downloads -->
+
 ## तीन tracks, तीन स्तर नहीं
 
 HCB [dsh-standards](https://github.com/PerryLink/dsh-standards) का मॉडल अपनाता है। **ENTRY / FLOW / BOOST स्वतंत्र tracks हैं; उन्हें कभी जोड़कर स्कोर नहीं बनाया जाता।**

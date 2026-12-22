@@ -50,6 +50,10 @@ HCB 从包元数据（`engines.dsh`、`peerDependencies`、`dsh.capabilities`、
 
 *结构：采集 → 审计 → 闸门；`data/matrix.json` 是唯一来源，`row.evidence.checker` 标注每一次审计，declared/checked/tested 是三级证据 —— skip 不算 pass，static 不算 runtime。图内只有真实的文件、脚本与轨道名，五语共用同一张结构图。*
 
+<!-- automd:npm-downloads -->
+> npm 累计下载量：**5,387**（2026-11-14 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-11-14:2026-12-21/dsh-hcb)；npm 官方口径，含 CI/镜像/爬虫）
+<!-- /automd:npm-downloads -->
+
 ## 三条轨道，不是三个等级
 
 HCB 沿用 [dsh-standards](https://github.com/PerryLink/dsh-standards) 的模型。**ENTRY / FLOW / BOOST 是彼此独立的轨道；它们永远不会被加总成一个分数。**

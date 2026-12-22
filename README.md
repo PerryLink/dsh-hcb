@@ -43,6 +43,10 @@ HCB answers these from package metadata (`engines.dsh`, `peerDependencies`, `dsh
 
 ---
 
+<!-- automd:npm-downloads -->
+> npm 累计下载量：**5,387**（2026-11-14 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-11-14:2026-12-21/dsh-hcb)；npm 官方口径，含 CI/镜像/爬虫）
+<!-- /automd:npm-downloads -->
+
 ## Three tracks, not three levels
 
 HCB follows the [dsh-standards](https://github.com/PerryLink/dsh-standards) model. **ENTRY / FLOW / BOOST are independent tracks; they are never summed into a score.**

@@ -50,6 +50,10 @@ HCB responde esto a partir de los metadatos del paquete (`engines.dsh`, `peerDep
 
 *Estructura: recoger → auditar → compuerta; `data/matrix.json` es la fuente, `row.evidence.checker` etiqueta cada auditoría y declared/checked/tested son los tres niveles de evidencia — un skip no es un pass y static no es runtime. Las etiquetas dentro del diagrama son los nombres reales de archivo, script y track, así que la misma imagen sirve para los cinco idiomas.*
 
+<!-- automd:npm-downloads -->
+> Descargas acumuladas en npm: **5,387** (2026-11-14 a 2026-12-21, [API oficial](https://api.npmjs.org/downloads/point/2026-11-14:2026-12-21/dsh-hcb); conteo bruto de npm incl. CI/espejos/bots)
+<!-- /automd:npm-downloads -->
+
 ## Tres tracks, no tres niveles
 
 HCB sigue el modelo de [dsh-standards](https://github.com/PerryLink/dsh-standards). **ENTRY / FLOW / BOOST son tracks independientes; nunca se suman en una puntuación.**
