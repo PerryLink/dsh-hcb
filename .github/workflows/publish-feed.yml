@@ -4,10 +4,12 @@ on:
   push:
     branches: [main]
     paths:
+      - 'index.html'
       - 'data/matrix.json'
       - 'data/hosts.json'
       - 'data/runtime/**'
       - 'scripts/build-feed.mjs'
+      - '.github/workflows/publish-feed.yml'
   workflow_dispatch:
 
 permissions:
@@ -26,18 +28,27 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: 22
+          node-version: 24
+      - name: Install dependencies
+        run: npm ci
       - name: Validate HCB matrix
         run: npm run validate
       - name: Build static feed/v1
         run: npm run build:feed
       - name: Package offline snapshot tarball
         run: tar -czf feed/v1/hcb-offline-snapshot.tar.gz -C feed/v1 index.json matrix.ndjson packages
+      - name: Stage Pages site (preserve index.html + data + feed/v1)
+        run: |
+          rm -rf _site
+          mkdir -p _site/feed
+          cp index.html _site/index.html
+          cp -r data _site/data
+          cp -r feed/v1 _site/feed/v1
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: feed
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
