@@ -12,7 +12,8 @@ jobs:
         with: { node-version: 24 }
       - run: npm install
       - run: npm run collect
-        env: { GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} }
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: npm run validate
       - run: |
           git config user.name "hcb-bot"
