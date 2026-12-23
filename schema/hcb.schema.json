@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Host Compatibility Baseline (HCB) v0.5",
+  "title": "Host Compatibility Baseline (HCB) v0.5 / v0.6",
   "type": "object",
   "required": [
     "schemaVersion",
@@ -10,7 +10,10 @@
   ],
   "properties": {
     "schemaVersion": {
-      "const": "0.5"
+      "enum": [
+        "0.5",
+        "0.6"
+      ]
     },
     "generatedAt": {
       "type": "string",
@@ -364,6 +367,71 @@
                 }
               }
             }
+          },
+          "purl": {
+            "type": "string",
+            "pattern": "^pkg:npm/.+@.+$"
+          },
+          "tarballSha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "evidenceTier": {
+            "enum": [
+              "ci_verified",
+              "self_attested",
+              "static_only",
+              "declared_only"
+            ]
+          },
+          "observed": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "hasPostinstall": {
+                "type": "boolean"
+              },
+              "staticImports": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "dispute": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "none",
+                  "open",
+                  "resolved"
+                ]
+              },
+              "issueUrl": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "attestationRef": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         }
       }

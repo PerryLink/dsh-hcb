@@ -1,0 +1,17 @@
+# Reference Dockerfile for isolated local/CI runtime verification of DSH plugins.
+# Not published as a maintained container image; build locally to reproduce `ci_verified` runs.
+# Example:
+#   docker build -f Dockerfile.runtime-verify -t dsh-hcb-verify .
+#   docker run --rm --network=none -v "$PWD:/work:ro" dsh-hcb-verify node /work/scripts/validate.mjs
+
+FROM node:24-slim
+
+ENV NODE_ENV=production \
+    NPM_CONFIG_AUDIT=false \
+    NPM_CONFIG_FUND=false
+
+RUN useradd --create-home --shell /bin/bash verifier
+USER verifier
+WORKDIR /home/verifier
+
+CMD ["node", "--version"]

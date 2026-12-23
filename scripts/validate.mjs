@@ -20,7 +20,7 @@ function assert(condition, message) {
 }
 
 assert(Array.isArray(matrix.rows), 'rows missing');
-assert(matrix.schemaVersion === '0.5', `schemaVersion must be "0.5" (got ${JSON.stringify(matrix.schemaVersion)})`);
+assert(matrix.schemaVersion === '0.5' || matrix.schemaVersion === '0.6', `schemaVersion must be "0.5" or "0.6" (got ${JSON.stringify(matrix.schemaVersion)})`);
 assert(typeof matrix.latestHost === 'string' && matrix.latestHost, 'latestHost missing');
 const names = new Set();
 for (const r of matrix.rows) {

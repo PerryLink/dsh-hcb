@@ -21,7 +21,8 @@
     "import:runtime": "node scripts/import-runtime.mjs",
     "verify:runtime": "node scripts/verify-runtime.mjs",
     "test": "node --test",
-    "readiness": "node scripts/readiness.mjs"
+    "readiness": "node scripts/readiness.mjs",
+    "build:feed": "node scripts/build-feed.mjs"
   },
   "dependencies": {
     "semver": "^7.7.0"

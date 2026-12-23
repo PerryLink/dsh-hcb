@@ -226,6 +226,43 @@ export function loadReadinessSources(repoRoot) {
   };
 }
 
+export function loadReadinessSourcesFromFeed(feedDir) {
+  const resolvedDir = path.resolve(feedDir);
+  const indexFile = readJson(path.join(resolvedDir, 'index.json'));
+  const ndjsonPath = path.join(resolvedDir, 'matrix.ndjson');
+  const ndjsonRaw = fs.readFileSync(ndjsonPath);
+  const actualSha = `sha256:${sha256Hex(ndjsonRaw)}`;
+  const expectedSha = indexFile.data?.artifacts?.['matrix.ndjson']?.sha256 ?? null;
+  if (expectedSha && expectedSha !== actualSha) {
+    throw new Error(`feed matrix.ndjson sha256 mismatch: index ${expectedSha}, actual ${actualSha}`);
+  }
+  const rows = ndjsonRaw
+    .toString('utf8')
+    .trim()
+    .split(/\r?\n/)
+    .filter(Boolean)
+    .map((line) => JSON.parse(line));
+  const declaredByName = new Map();
+  for (const row of rows) {
+    if (typeof row?.name === 'string') declaredByName.set(row.name, row);
+  }
+  return {
+    repoRoot: resolvedDir,
+    declared: {
+      latestHost: indexFile.data.latestHost ?? null,
+      generatedAt: indexFile.data.generatedAt ?? null,
+      evidenceUpdatedAt: null,
+      rows
+    },
+    declaredSha256: sha256Hex(ndjsonRaw),
+    declaredByName,
+    runtimeIndex: null,
+    runtimeIndexSha256: null,
+    runtimeHosts: {},
+    packageVersion: indexFile.data.schema ?? null
+  };
+}
+
 export function readPexFeed(file) {
   const resolved = path.resolve(file);
   let evidenceFile = resolved;
@@ -546,6 +583,16 @@ export function buildReadinessReport({ data, targetHost, entries, duplicates = [
       ]
     },
     summary,
+    triage: {
+      incompatible: plugins.filter((p) => p.status === 'risk').map((p) => p.spec),
+      blind_spots: plugins.filter((p) => p.status === 'unknown').map((p) => p.spec),
+      capability_drift: plugins
+        .filter((p) => p.reasons?.some((r) => /capabilit|declared|range/i.test(r.message ?? '')))
+        .map((p) => p.spec),
+      reproduce_commands: plugins
+        .filter((p) => p.status !== 'ready')
+        .map((p) => `node scripts/observe-package.mjs <local-path-to-${p.name}>`)
+    },
     plugins,
     notClaimed: [
       'ready is a compatibility signal from HCB data, not a safety certification, quality grade or official conclusion',
@@ -644,6 +691,8 @@ Options:
   --target-host <version>  DSH host to evaluate (default: latest runtime host)
   --format <json|markdown> output format (default: json)
   --out <file>             also write the report to a file
+  --feed <dir>             optional offline feed/v1 directory (verifies matrix.ndjson SHA-256)
+  --exit-code              return non-zero exit codes (1=risk/incompatible, 2=blind_spots only)
   --pex <feed-or-dir>      optional PEX feed (evidence.jsonl or a directory)
   --source-ref <ref>       HCB git ref used in evidence URLs (default: main)
   --help                   show this help
@@ -653,7 +702,7 @@ inputs and checked-in data. It never installs or executes plugins.`;
 }
 
 function parseArgs(argv) {
-  const options = { manifest: null, targetHost: null, format: 'json', out: null, pex: null, sourceRef: process.env.HCB_SOURCE_REF || 'main', help: false };
+  const options = { manifest: null, targetHost: null, format: 'json', out: null, feed: null, exitCode: false, pex: null, sourceRef: process.env.HCB_SOURCE_REF || 'main', help: false };
   for (let index = 0; index < argv.length; index++) {
     const arg = argv[index];
     if (arg === '--help' || arg === '-h') { options.help = true; continue; }
@@ -663,6 +712,9 @@ function parseArgs(argv) {
     if (arg.startsWith('--target-host=')) { options.targetHost = arg.slice('--target-host='.length); continue; }
     if (arg === '--out') { options.out = argv[++index]; continue; }
     if (arg.startsWith('--out=')) { options.out = arg.slice('--out='.length); continue; }
+    if (arg === '--feed') { options.feed = argv[++index]; continue; }
+    if (arg.startsWith('--feed=')) { options.feed = arg.slice('--feed='.length); continue; }
+    if (arg === '--exit-code') { options.exitCode = true; continue; }
     if (arg === '--pex') { options.pex = argv[++index]; continue; }
     if (arg.startsWith('--pex=')) { options.pex = arg.slice('--pex='.length); continue; }
     if (arg === '--source-ref') { options.sourceRef = argv[++index]; continue; }
@@ -704,7 +756,7 @@ export async function runReadinessCli(argv, { repoRoot, stdout = process.stdout,
   }
   let data;
   try {
-    data = loadReadinessSources(repoRoot);
+    data = options.feed ? loadReadinessSourcesFromFeed(options.feed) : loadReadinessSources(repoRoot);
   } catch (error) {
     stderr.write(`readiness: cannot read HCB data: ${error.message}\n`);
     return 3;
@@ -749,5 +801,9 @@ export async function runReadinessCli(argv, { repoRoot, stdout = process.stdout,
     }
   }
   stdout.write(text);
+  if (options.exitCode) {
+    if (report.summary.risk > 0) return 1;
+    if (report.summary.unknown > 0) return 2;
+  }
   return 0;
 }

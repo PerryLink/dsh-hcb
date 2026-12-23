@@ -1,0 +1,31 @@
+name: Dispute / Re-check Request
+description: 对 dsh-hcb 矩阵或静态 Feed 中的客观字段提出异议或申请复跑（best-effort，无固定 SLA）
+title: "[Dispute] <package>@<version> - <field>"
+labels: ["dispute", "re-check"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        本仓库为社区独立维护的只读事实汇编，采用尽力而为（best-effort）异步维护模式，**不承诺固定响应 SLA**。
+        请提供具体字段与可复现信息，便于维护者在隔离环境重新拉取 npm tarball 复核。
+  - type: input
+    id: package
+    attributes:
+      label: 包名与精确版本号
+      placeholder: "例如：dsh-example@1.2.3"
+    validations:
+      required: true
+  - type: input
+    id: field
+    attributes:
+      label: 存在异议的具体字段
+      placeholder: "例如：hosts['0.3.0-rc.4'] / observed.hasPostinstall / evidence"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 异议说明与复跑依据
+      description: 请附上当前记录值、你认为的客观事实以及本地复跑命令输出或公开链接。
+    validations:
+      required: true

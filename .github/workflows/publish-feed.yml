@@ -1,0 +1,43 @@
+name: Publish Static Read-Only Feed (feed/v1)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/matrix.json'
+      - 'data/hosts.json'
+      - 'data/runtime/**'
+      - 'scripts/build-feed.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate HCB matrix
+        run: npm run validate
+      - name: Build static feed/v1
+        run: npm run build:feed
+      - name: Package offline snapshot tarball
+        run: tar -czf feed/v1/hcb-offline-snapshot.tar.gz -C feed/v1 index.json matrix.ndjson packages
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: feed
+      - id: deployment
+        uses: actions/deploy-pages@v4
