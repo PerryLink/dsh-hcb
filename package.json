@@ -1,6 +1,7 @@
 {
   "name": "dsh-hcb",
   "version": "0.16.3",
+  "description": "Neutral, read-only DeepSeek Harness plugin compatibility fact matrix, static feed/v1, and isolated A2A-compatible mechanical cards/v1 (no scoring, ranking, or security certification).",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/PerryLink/dsh-hcb.git"
@@ -24,6 +25,7 @@
     "readiness": "node scripts/readiness.mjs",
     "build:feed": "node scripts/build-feed.mjs",
     "build:cards": "node scripts/build-cards.mjs",
+    "build:snapshot": "node scripts/build-v07-snapshot.mjs",
     "verify:feed-consumer": "node examples/consume-feed.mjs feed/v1"
   },
   "dependencies": {
