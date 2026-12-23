@@ -23,7 +23,8 @@
     "test": "node --test",
     "readiness": "node scripts/readiness.mjs",
     "build:feed": "node scripts/build-feed.mjs",
-    "build:cards": "node scripts/build-cards.mjs"
+    "build:cards": "node scripts/build-cards.mjs",
+    "verify:feed-consumer": "node examples/consume-feed.mjs feed/v1"
   },
   "dependencies": {
     "semver": "^7.7.0"
