@@ -17,9 +17,8 @@ feed/v1/
 ```js
 import crypto from 'node:crypto';
 
-// Point FEED_BASE_URL to your deployed GitHub Pages feed/v1 path or extracted offline snapshot
-const BASE = process.env.HCB_FEED_BASE_URL;
-if (!BASE) throw new Error('Set HCB_FEED_BASE_URL to the deployed feed/v1 directory URL');
+// Default live GitHub Pages endpoint (or override with HCB_FEED_BASE_URL / extracted offline snapshot)
+const BASE = process.env.HCB_FEED_BASE_URL ?? 'https://perrylink.github.io/dsh-hcb/feed/v1';
 
 const indexRes = await fetch(`${BASE}/index.json`);
 const index = await indexRes.json();
