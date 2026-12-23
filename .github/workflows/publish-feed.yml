@@ -9,6 +9,8 @@ on:
       - 'data/hosts.json'
       - 'data/runtime/**'
       - 'scripts/build-feed.mjs'
+      - 'scripts/build-cards.mjs'
+      - 'schema/hcb-card.schema.json'
       - '.github/workflows/publish-feed.yml'
   workflow_dispatch:
 
@@ -38,15 +40,18 @@ jobs:
         run: npm run validate
       - name: Build static feed/v1
         run: npm run build:feed
+      - name: Build isolated read-only cards/v1
+        run: npm run build:cards
       - name: Package offline snapshot tarball
         run: tar -czf feed/v1/hcb-offline-snapshot.tar.gz -C feed/v1 index.json matrix.ndjson packages
-      - name: Stage Pages site (preserve index.html + data + feed/v1)
+      - name: Stage Pages site (preserve index.html + data + feed/v1 + cards/v1)
         run: |
           rm -rf _site
-          mkdir -p _site/feed
+          mkdir -p _site/feed _site/cards
           cp index.html _site/index.html
           cp -r data _site/data
           cp -r feed/v1 _site/feed/v1
+          cp -r cards/v1 _site/cards/v1
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

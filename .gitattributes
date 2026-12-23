@@ -1,3 +1,9 @@
 # Preserve exact byte content for SHA-256 verified runtime provenance and evidence files
 data/runtime/** -text
 evidence/** -text
+
+# Lock LF line endings for machine-generated static feeds, cards, and JSON matrices on Windows
+data/*.json text eol=lf
+feed/v1/** text eol=lf
+cards/v1/** text eol=lf
+schema/*.json text eol=lf

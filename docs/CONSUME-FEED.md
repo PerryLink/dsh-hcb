@@ -55,3 +55,18 @@ When surfacing `dsh-hcb` fields in a community directory:
 1. **Preserve the disclaimer**: Always note that `dsh-hcb` is an independent community fact matrix, not an official DeepSeek endorsement, security audit, score, or ranking.
 2. **Distinguish `evidenceTier`**: Display `ci_verified`, `static_only`, and `declared_only` separately—never flatten `declared_only` or `static_only` into a green "verified" badge.
 3. **Link disputes transparently**: When `dispute.status === "open"`, link directly to `dispute.issueUrl` rather than hiding or silently dropping the package.
+
+## 5. Isolated Read-Only Agent Cards (`cards/v1/`)
+
+Alongside `feed/v1/`, `dsh-hcb` builds an isolated, read-only `cards/v1/` tree (`npm run build:cards`) containing A2A v1.0-compatible mechanical metadata cards derived purely from `data/matrix.json`:
+
+```text
+cards/v1/
+├── index.json                  # Card index, latestHost, and per-card SHA-256 pointers
+└── packages/<name>/<ver>.json  # Pure mechanical metadata card (dsh-hcb-card/1)
+```
+
+Strict architectural boundaries for `cards/v1/`:
+- **Read-only discovery metadata only**: Never includes scores, rankings, security certifications, or prompt-injection heuristics.
+- **No execution trampoline**: `cards/v1/` MUST NOT be used to expose a `card_invoke` tool or bypass DSH's `ctx.tools.guard()` permission boundary.
+- **Isolated from `feed/v1/`**: Existing `feed/v1/` consumers and offline tarballs remain byte-compatible and do not need to parse `cards/v1/`.

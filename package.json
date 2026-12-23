@@ -22,7 +22,8 @@
     "verify:runtime": "node scripts/verify-runtime.mjs",
     "test": "node --test",
     "readiness": "node scripts/readiness.mjs",
-    "build:feed": "node scripts/build-feed.mjs"
+    "build:feed": "node scripts/build-feed.mjs",
+    "build:cards": "node scripts/build-cards.mjs"
   },
   "dependencies": {
     "semver": "^7.7.0"
@@ -53,6 +54,10 @@
     "data/runtime",
     "scripts/readiness.mjs",
     "scripts/lib/readiness.mjs",
+    "scripts/build-feed.mjs",
+    "scripts/build-cards.mjs",
+    "scripts/observe-package.mjs",
+    "schema/hcb-card.schema.json",
     "docs/UPGRADE-READINESS.md"
   ],
   "engines": {

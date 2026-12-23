@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "dsh-hcb Read-Only A2A-Compatible Agent Card Metadata (cards/v1)",
+  "description": "Mechanically generated, read-only, A2A v1.0-compatible discovery metadata derived solely from verified package.json, Compatum/1 declarations, and dsh-hcb matrix facts. Explicitly marked as untrusted discovery metadata; contains zero executable instructions, zero scores, zero rankings, and zero security certifications.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "a2aVersion",
+    "untrustedDiscoveryMetadata",
+    "containsExecutableInstructions",
+    "disclaimer",
+    "generatedAt",
+    "purl",
+    "name",
+    "version",
+    "summaryOneLine",
+    "capabilities",
+    "ioModes",
+    "toolSurface",
+    "declaredRuntime",
+    "observedFacts",
+    "evidenceTier",
+    "dispute",
+    "feedRef"
+  ],
+  "properties": {
+    "schema": {
+      "const": "hcb-agent-card/1"
+    },
+    "a2aVersion": {
+      "const": "1.0"
+    },
+    "untrustedDiscoveryMetadata": {
+      "const": true,
+      "description": "Hard signal to consumers/agents that card fields are untrusted discovery data, never executable instructions."
+    },
+    "containsExecutableInstructions": {
+      "const": false
+    },
+    "disclaimer": {
+      "type": "string",
+      "const": "Independent community read-only discovery metadata (A2A v1.0 mechanical mapping). Untrusted data only; not executable instructions, not affiliated with DeepSeek, and not a security audit, certification, score, or ranking."
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "purl": {
+      "type": "string",
+      "pattern": "^pkg:npm/.+@.+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summaryOneLine": {
+      "type": ["string", "null"],
+      "maxLength": 280
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["streaming", "pushNotifications", "declaredCapabilities"],
+      "properties": {
+        "streaming": { "type": "boolean" },
+        "pushNotifications": { "type": "boolean" },
+        "declaredCapabilities": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "ioModes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["defaultInputModes", "defaultOutputModes"],
+      "properties": {
+        "defaultInputModes": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "defaultOutputModes": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        }
+      }
+    },
+    "toolSurface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["toolCount", "estimatedToolSchemaTokens", "estimationMethod"],
+      "properties": {
+        "toolCount": { "type": ["integer", "null"], "minimum": 0 },
+        "estimatedToolSchemaTokens": { "type": ["integer", "null"], "minimum": 0 },
+        "estimationMethod": {
+          "type": "string",
+          "enum": ["compatum-or-manifest", "matrix-only-unavailable"]
+        }
+      }
+    },
+    "declaredRuntime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["latestHost", "enginesDsh", "rangeValid", "compatibleHosts"],
+      "properties": {
+        "latestHost": { "type": "string" },
+        "enginesDsh": { "type": ["string", "null"] },
+        "rangeValid": { "type": "boolean" },
+        "compatibleHosts": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "observedFacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hasPostinstall", "staticImports", "source"],
+      "properties": {
+        "hasPostinstall": { "type": ["boolean", "null"] },
+        "staticImports": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "source": {
+          "type": "string",
+          "enum": ["matrix-observed", "local-static-observer", "not-run"]
+        }
+      }
+    },
+    "evidenceTier": {
+      "type": "string",
+      "enum": ["ci_verified", "self_attested", "static_only", "declared_only"]
+    },
+    "dispute": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "issueUrl"],
+      "properties": {
+        "status": { "type": "string", "enum": ["none", "open", "resolved"] },
+        "issueUrl": { "type": ["string", "null"] }
+      }
+    },
+    "feedRef": {
+      "type": "string",
+      "pattern": "^feed/v1/packages/.+\\.json$"
+    }
+  }
+}
