@@ -1,21 +1,29 @@
 <!doctype html><html><head><meta charset="utf-8"><title>HCB — DSH plugin compatibility & tracks</title>
 <style>
-body{font:14px/1.5 system-ui,sans-serif;margin:24px;color:#111}
-table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}
-th{background:#f6f6f6;position:sticky;top:0}
-code{background:#f3f3f3;padding:1px 4px}
+:root{color-scheme:light dark;--bg:#fff;--fg:#111;--muted:#555;--border:#ddd;--card-border:#e3e3e3;--th-bg:#f6f6f6;--code-bg:#f3f3f3;--ok:#0a7a2f;--no:#b00020;--warn:#9a6700;--unk:#777}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1117;--fg:#e6edf3;--muted:#8b949e;--border:#30363d;--card-border:#30363d;--th-bg:#161b22;--code-bg:#161b22;--ok:#3fb950;--no:#f85149;--warn:#d29922;--unk:#8b949e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1117;--fg:#e6edf3;--muted:#8b949e;--border:#30363d;--card-border:#30363d;--th-bg:#161b22;--code-bg:#161b22;--ok:#3fb950;--no:#f85149;--warn:#d29922;--unk:#8b949e}
+:root[data-theme="light"]{color-scheme:light}
+body{font:14px/1.5 system-ui,sans-serif;margin:24px;background:var(--bg);color:var(--fg)}
+.top-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.theme-toggle{border:1px solid var(--border);background:var(--th-bg);color:var(--fg);border-radius:999px;padding:4px 12px;font:inherit;font-size:12px;cursor:pointer}
+select{background:var(--th-bg);color:var(--fg);border:1px solid var(--border);border-radius:6px;padding:3px 8px;font:inherit}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--th-bg);position:sticky;top:0}
+code{background:var(--code-bg);padding:1px 4px;border-radius:3px}
 .cards{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
-.card{border:1px solid #e3e3e3;border-radius:8px;padding:10px 14px;min-width:120px}
+.card{border:1px solid var(--card-border);border-radius:8px;padding:10px 14px;min-width:120px;background:var(--th-bg)}
 .m{font-size:26px;font-weight:700}
-.ok{color:#0a7a2f}.no{color:#b00020}.warn{color:#9a6700}.unk{color:#777}.gate{font-weight:600}
-.badge{display:inline-block;border-radius:999px;padding:1px 8px;font-size:12px;border:1px solid #ddd}
+.ok{color:var(--ok)}.no{color:var(--no)}.warn{color:var(--warn)}.unk{color:var(--unk)}.gate{font-weight:600}
+.badge{display:inline-block;border-radius:999px;padding:1px 8px;font-size:12px;border:1px solid var(--border)}
 h2{margin-top:32px}
 details{margin:8px 0}
 summary{cursor:pointer}
-.note{color:#555}
+.note{color:var(--muted)}
 </style></head>
 <body>
-<h1>HCB — Host Compatibility Baseline</h1>
+<div class="top-bar"><h1 style="margin:0">HCB — Host Compatibility Baseline</h1><button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌓 Theme</button></div>
+<script>(function(){const k='dsh-hcb-theme',r=document.documentElement,b=document.getElementById('theme-toggle');const sys=()=>window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';function apply(m){if(m==='dark'||m==='light')r.setAttribute('data-theme',m);else r.removeAttribute('data-theme');const cur=r.getAttribute('data-theme')||sys();b.textContent=cur==='dark'?'☀️ Light':'🌙 Dark';}try{apply(localStorage.getItem(k));}catch(e){apply(null);}b.addEventListener('click',function(){const cur=r.getAttribute('data-theme')||sys();const next=cur==='dark'?'light':'dark';try{localStorage.setItem(k,next);}catch(e){}apply(next);});})();</script>
 <p>Two separate layers: (1) a <b>declared</b> compatibility matrix and (2) a <b>runtime-tested</b> evidence layer. Rows in the declared matrix are <b>declared</b> unless the evidence column says <code>checked</code> or <code>tested</code>. The runtime layer records isolated install + dump-config + web-boot runs and is kept by name@version. Three tracks are independent; <b>no total score</b>; BOOST is not a gate. Not affiliated with DeepSeek.</p>
 
 <h2>Declared compatibility matrix</h2>
